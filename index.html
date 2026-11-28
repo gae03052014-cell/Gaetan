@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Sans-Trace</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,9 +19,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <style>
-  html, body, #root { height: 100%; margin: 0; background: #09090b; }
+  html, body, #root { height: 100%; margin: 0; background: #000; }
   .stRoot { height: 100vh; height: 100dvh; }
-  body { font-family: 'Inter', system-ui, sans-serif; color: #f4f4f5; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif; color: #f4f4f5; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
 </style>
 <style id="v54">
 .stNav{backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 -1px 0 var(--line),0 -10px 30px rgba(0,0,0,.18)}
@@ -46,6 +46,42 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent)!important;box
 html.hc{filter:contrast(1.22) saturate(1.05)}
 html.hc button,html.hc input,html.hc textarea{border-width:2px}
 html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+
+/* ===== v6.3 : NOUVEAU DESIGN (style iOS : noir / gris système, bleu, cartes plates, listes groupées) ===== */
+html body button[style*="background: var(--accent)"]{background-image:none!important;box-shadow:none!important;border-radius:14px}
+html body [style*="background: var(--card)"][class*="rounded"]{box-shadow:none!important;border-color:transparent!important}
+.rounded-xl{border-radius:12px!important}.rounded-2xl{border-radius:16px!important}.rounded-3xl{border-radius:22px!important}
+.stNav{background:color-mix(in srgb,var(--bg) 78%,transparent)!important;box-shadow:none!important;border-top:.5px solid var(--line)!important;backdrop-filter:saturate(1.8) blur(24px)!important;-webkit-backdrop-filter:saturate(1.8) blur(24px)!important}
+.stNavOn::before{display:none!important}
+.stNav button span.text-\[11px\]{font-size:10px;font-weight:600;letter-spacing:.01em}
+.wBlob{display:none!important}
+.stWelcome h1{font-weight:800!important;letter-spacing:-.04em!important}
+h1,h2,h3{letter-spacing:-.02em}
+input:not([style*="background"]):not([type=checkbox]):not([type=radio]):not([type=range]),textarea:not([style*="background"]){background:var(--card2)!important;border:1px solid transparent!important;border-radius:12px!important;padding-left:14px}
+input:focus,textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)!important;border-color:var(--accent)!important}
+.stRow{border-radius:0;border-bottom:.5px solid var(--line)}
+.stRow:hover{background:var(--card)}
+.stCard{box-shadow:none!important}
+
+.wLogo{animation:none!important;transform:none!important}
+html body button[style*="border: 1px solid var(--line2)"]{border-color:transparent!important;background-color:var(--card)!important}
+html body .stNav{border-top:.5px solid var(--line)!important}
+/* ===== v6.2 : design façon Apple + normes App Store / Play Store ===== */
+.stAuthRoot{background:radial-gradient(110% 60% at 50% -10%,var(--glow) 0%,var(--bg) 62%)}
+.stAuthRoot>div.h-full{width:100%;max-width:460px;margin:0 auto;background:transparent!important}
+.stWelcome{background:transparent!important}
+.stWelcome .wBlob{opacity:.28}
+@media (min-width:820px){.stAuthRoot>div.h-full{max-width:480px}.stWelcome{padding-top:48px!important}}
+.stNav{padding-bottom:env(safe-area-inset-bottom,0px)}
+.stRoot{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+.stAuthRoot .stWelcome{padding-top:24px!important}
+.fixed.inset-0:not([style*="safe-area"]){padding-top:env(safe-area-inset-top,0px)}
+.stNav button{min-height:48px}
+@media (pointer:coarse){input,textarea,select{font-size:16px!important}}
+input,textarea,select{min-height:44px;border-radius:12px}
+button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -1077,7 +1113,7 @@ function calcUntil(dur, custom) {
     return dur ? Date.now() + dur : 0;
 }
 function DurationPicker({ dur, setDur, custom, setCustom, reason, setReason }) {
-    const fld = { background: "var(--card)", color: "var(--fg)", border: "1px solid var(--line)" };
+    const fld = { background: "var(--card2)", color: "var(--fg)", border: "1px solid transparent" };
     const endTxt = dur === 0 ? "Sans limite : tu devras la lever toi-même." : dur === "custom" ? (calcUntil(dur, custom) ? "Suspendu " + fmtBanEnd(calcUntil(dur, custom)) + ", levée automatique." : "Choisis une date de fin.") : "Suspendu " + fmtBanEnd(Date.now() + dur) + ", levée automatique.";
     return (React.createElement("div", { className: "mb-3" },
         React.createElement("div", { className: "text-[11px] mb-1.5", style: { color: "var(--muted)" } }, "Durée de la suspension"),
@@ -2422,7 +2458,262 @@ const AV_MOODS = [
     { mouth: "kiss", eyes: "wink", label: "Bisou" }, { mouth: "tongue", eyes: "wink", label: "Taquin" }, { mouth: "neutral", eyes: "sleepy", label: "Fatigué" },
     { mouth: "smirk", eyes: "round", brows: "angry", label: "Pas content" }, { mouth: "smile", eyes: "lashes", brows: "raised", label: "Coucou" },
 ];
+/* ===== v6 : avatars 3D (Three.js, charg\u00E9 \u00E0 la demande) ===== */
+function loadThree() {
+    if (window.THREE) return Promise.resolve(window.THREE);
+    if (!window.__threeP) window.__threeP = new Promise((res, rej) => {
+        const sc = document.createElement("script");
+        sc.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+        sc.onload = () => res(window.THREE);
+        sc.onerror = () => { window.__threeP = null; rej(new Error("three")); };
+        document.head.appendChild(sc);
+    });
+    return window.__threeP;
+}
+const AV3 = {
+    skin: ["#FFDCC2", "#F6C9A2", "#E3AA7C", "#C98B5E", "#9A6340", "#6B4226", "#8FD3FF", "#B8F28B", "#D6A8FF"],
+    hair: ["#1B1B1F", "#4A2C17", "#8B5A2B", "#D4A33A", "#EBD58B", "#C0392B", "#8E44AD", "#2E86DE", "#EC7BB1", "#E5E7EB", "#14B8A6", "#F97316"],
+    eye: ["#3B2A1A", "#2F6BA8", "#3C8D5A", "#7A8B99", "#8E5B2B", "#6C4BA8", "#C0392B", "#111111"],
+    shirt: ["#38BDF8", "#FB7185", "#FACC15", "#4ADE80", "#C084FC", "#FB923C", "#F8FAFC", "#334155", "#111827", "#14B8A6", "#DC2626", "#7C3AED"],
+    lips: ["#7A1F2B", "#D9667A", "#E23B4E", "#8E44AD", "#2B2B33"],
+    bg: ["#38BDF8", "#FB7185", "#FACC15", "#4ADE80", "#C084FC", "#FB923C", "#94A3B8", "#1E293B", "#14B8A6", "#F472B6"],
+    faces: ["Ronde", "Large", "Ovale", "Douce"],
+    noses: ["Petit", "Rond", "Pointu"],
+    hairs: ["Chauve", "Courts", "Ras\u00E9s", "Longs", "Carr\u00E9", "Chignon", "Queue", "Boucl\u00E9s", "Cr\u00EAte", "Afro", "Couettes", "Frange longue", "\u00C9pis"],
+    eyes: ["Ronds", "Grands", "Fins", "Endormis"],
+    brows: ["Droits", "Fronc\u00E9s", "Lev\u00E9s", "Aucun"],
+    mouths: ["Sourire", "Grand sourire", "Neutre", "Langue", "Surpris"],
+    beards: ["Aucune", "3 jours", "Barbe", "Moustache"],
+    glasses: ["Aucune", "Rondes", "Carr\u00E9es", "Soleil"],
+    hats: ["Aucun", "Casquette", "Bonnet", "Bandeau", "Casque audio", "Couronne"],
+    ears: ["Aucune", "Anneau", "Puce"],
+    tops: ["T-shirt", "Capuche", "Costume"],
+    bgs: ["Uni", "D\u00E9grad\u00E9", "Projecteur"]
+};
+const AV3_DEF = { skin: 1, face: 0, nose: 0, freck: 0, hair: 1, hairc: 1, eyec: 0, eyes: 0, lash: 0, brows: 0, mouth: 0, lips: 0, beard: 0, glasses: 0, hat: 0, ear: 0, top: 0, shirt: 0, bg: 0, bgs: 1, blush: 1 };
+function av3Random() {
+    const r = (n) => (Math.random() * n) | 0;
+    return { skin: r(6), face: r(4), nose: r(3), freck: Math.random() < 0.2 ? 1 : 0, hair: r(13), hairc: r(12), eyec: r(8), eyes: r(4), lash: r(2), brows: r(4), mouth: r(5), lips: r(5), beard: Math.random() < 0.7 ? 0 : 1 + r(3), glasses: Math.random() < 0.6 ? 0 : 1 + r(3), hat: Math.random() < 0.7 ? 0 : 1 + r(5), ear: Math.random() < 0.7 ? 0 : 1 + r(2), top: r(3), shirt: r(12), bg: r(10), bgs: r(3), blush: r(2) };
+}
+function av3Dispose(g) {
+    g.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m.dispose()); });
+}
+function av3Build(T, c) {
+    const G = new T.Group();
+    const mat = (hex, o) => new T.MeshStandardMaterial(Object.assign({ color: new T.Color(hex), roughness: 0.6, metalness: 0 }, o || {}));
+    const shade = (hex, k) => { const col = new T.Color(hex); col.multiplyScalar(k); return "#" + col.getHexString(); };
+    const skinHex = AV3.skin[c.skin] || AV3.skin[1];
+    const skin = mat(skinHex, { roughness: 0.55 });
+    const skinD = mat(shade(skinHex, 0.92), { roughness: 0.6 });
+    const hairHex = AV3.hair[c.hairc] || AV3.hair[0];
+    const hairM = mat(hairHex, { roughness: 0.45 });
+    const dark = mat("#7A1F2B", { roughness: 0.5 });
+    const lipM = mat(AV3.lips[c.lips] || AV3.lips[0], { roughness: 0.4 });
+    const white = mat("#FFFFFF", { roughness: 0.3 });
+    const black = mat("#111111", { roughness: 0.2 });
+    const gold = mat("#F5C451", { metalness: 0.7, roughness: 0.25 });
+    const sph = (r, mt, sx, sy, sz, x, y, z) => { const m = new T.Mesh(new T.SphereGeometry(r, 32, 24), mt); m.scale.set(sx, sy, sz); m.position.set(x, y, z); G.add(m); return m; };
+    const box = (w, h, d, mt, x, y, z) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), mt); m.position.set(x, y, z); G.add(m); return m; };
+    const tor = (R, t, mt, x, y, z, arc) => { const m = new T.Mesh(new T.TorusGeometry(R, t, 12, 32, arc || Math.PI * 2), mt); m.position.set(x, y, z); G.add(m); return m; };
+    const FS = [[1, 1.05, 1], [1.07, 1, 1], [0.95, 1.12, 0.98], [1.04, 0.98, 1.02]][c.face] || [1, 1.05, 1];
+    const surf = (x, y) => { const q = Math.max(0.02, 1 - (x / FS[0]) * (x / FS[0]) - (y / FS[1]) * (y / FS[1])); return Math.sqrt(q) * FS[2]; };
+    sph(1, skin, FS[0], FS[1], FS[2], 0, 0, 0);
+    const neck = new T.Mesh(new T.CylinderGeometry(0.3, 0.34, 0.7, 24), skinD); neck.position.set(0, -1.12, 0); G.add(neck);
+    const shirtHex = AV3.shirt[c.shirt] || AV3.shirt[0];
+    const shirtM = mat(shirtHex, { roughness: 0.7 });
+    sph(1, shirtM, 1.55, 0.88, 0.95, 0, -1.95, 0);
+    const col = tor(c.top === 1 ? 0.4 : 0.36, c.top === 1 ? 0.12 : 0.07, mat(shade(shirtHex, 0.8)), 0, -1.38, 0.02); col.rotation.x = Math.PI / 2;
+    if (c.top === 1) { sph(0.55, shirtM, 1.3, 0.75, 0.8, 0, -1.4, -0.5); [-1, 1].forEach((sd) => box(0.035, 0.4, 0.035, white, sd * 0.13, -1.72, 0.9)); }
+    if (c.top === 2) { [-1, 1].forEach((sd) => { const l = box(0.2, 0.55, 0.05, mat("#1F2937"), sd * 0.22, -1.55, 0.9); l.rotation.z = sd * 0.42; }); box(0.22, 0.6, 0.045, white, 0, -1.6, 0.9); box(0.12, 0.62, 0.05, mat("#DC2626"), 0, -1.72, 0.93); sph(0.09, mat("#DC2626"), 1, 0.8, 0.6, 0, -1.42, 0.93); }
+    [-1, 1].forEach((sd) => { sph(0.18, skin, 0.5, 1, 0.8, sd * FS[0] * 0.98, -0.02, 0); });
+    if (c.ear === 1) [-1, 1].forEach((sd) => { const m = tor(0.07, 0.014, gold, sd * (FS[0] + 0.06), -0.22, 0.02); m.rotation.y = Math.PI / 2; });
+    if (c.ear === 2) [-1, 1].forEach((sd) => { sph(0.045, gold, 1, 1, 1, sd * (FS[0] + 0.07), -0.17, 0.05); });
+    const irisM = mat(AV3.eye[c.eyec] || AV3.eye[0], { roughness: 0.25 });
+    const ek = [1, 1.25, 1, 1][c.eyes] || 1, ey = [1, 1.25, 0.62, 1][c.eyes] || 1;
+    [-1, 1].forEach((sd) => {
+        const ex = sd * 0.38, yy = 0.12, z = surf(ex, yy) - 0.035;
+        sph(0.17 * ek, white, 1, ey * 1.05, 0.5, ex, yy, z);
+        sph(0.1 * ek, irisM, 1, 1, 0.5, ex, yy, z + 0.075);
+        sph(0.052 * ek, black, 1, 1, 0.5, ex, yy, z + 0.105);
+        sph(0.024 * ek, white, 1, 1, 0.5, ex + 0.035, yy + 0.04, z + 0.14);
+        if (c.eyes === 3) { const lid = new T.Mesh(new T.SphereGeometry(0.178, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), skin); lid.scale.set(1.02, 1, 0.62); lid.position.set(ex, yy - 0.01, z + 0.02); G.add(lid); }
+        if (c.lash) [-0.9, -0.45, 0, 0.45, 0.9].forEach((a) => { const lx = ex + Math.sin(a) * 0.19 * ek * 1.0 * (a * sd > 0 ? 1.1 : 1), ly = yy + Math.cos(a) * 0.17 * ey * 1.05 + 0.03; const l = box(0.016, 0.075, 0.016, black, lx, ly, z + 0.06); l.rotation.z = -a * 0.9; });
+        if (c.brows !== 3) {
+            const by = 0.43 + (c.brows === 2 ? 0.08 : 0);
+            const b = box(0.3, 0.052, 0.06, mat(shade(hairHex, 0.9)), ex, by, surf(ex, by) + 0.0);
+            b.rotation.z = c.brows === 1 ? sd * 0.38 : c.brows === 2 ? -sd * 0.14 : 0;
+            b.rotation.x = -0.22;
+        }
+    });
+    const nk = [[0.115, 1, 0.85, 0.9, 0.02], [0.15, 1.05, 1, 1, 0.03], [0.095, 0.8, 1.35, 1.1, 0.04]][c.nose] || [0.115, 1, 0.85, 0.9, 0.02];
+    sph(nk[0], skinD, nk[1], nk[2], nk[3], 0, -0.1, surf(0, -0.1) + nk[4]);
+    if (c.freck) [[-0.5, -0.12], [-0.4, -0.2], [-0.3, -0.1], [-0.22, -0.18], [-0.45, -0.28], [0.5, -0.12], [0.4, -0.2], [0.3, -0.1], [0.22, -0.18], [0.45, -0.28], [-0.12, -0.05], [0.12, -0.05]].forEach((q) => sph(0.02, mat("#8A5A3A", { transparent: true, opacity: 0.75 }), 1, 1, 0.6, q[0], q[1], surf(q[0], q[1]) + 0.005));
+    const bz = surf(0, -0.42) + (c.beard === 2 ? 0.07 : 0.02);
+    if (c.mouth === 0 || c.mouth === 3) { const m = tor(0.2, 0.034, lipM, 0, -0.38, bz, Math.PI); m.rotation.z = Math.PI; }
+    if (c.mouth === 3) sph(0.09, mat("#FF6B8B"), 1, 1.25, 0.45, 0, -0.52, bz);
+    if (c.mouth === 1) { const o = new T.Mesh(new T.SphereGeometry(0.26, 24, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), dark); o.scale.set(1.05, 0.85, 0.5); o.position.set(0, -0.33, bz); G.add(o); box(0.36, 0.07, 0.05, white, 0, -0.335, bz + 0.05); }
+    if (c.mouth === 2) box(0.22, 0.045, 0.05, lipM, 0, -0.42, bz);
+    if (c.mouth === 4) { tor(0.075, 0.03, lipM, 0, -0.46, bz); sph(0.07, dark, 1, 1.15, 0.4, 0, -0.46, bz - 0.01); }
+    if (c.blush) [-1, 1].forEach((sd) => { sph(0.12, mat("#FF7A93", { transparent: true, opacity: 0.38 }), 1, 0.7, 0.2, sd * 0.62, -0.22, surf(sd * 0.62, -0.22) + 0.0); });
+    if (c.beard === 1 || c.beard === 2) {
+        const b = new T.Mesh(new T.SphereGeometry(c.beard === 2 ? 1.045 : 1.012, 40, 28, 0, Math.PI * 2, Math.PI * (c.beard === 2 ? 0.58 : 0.6), Math.PI * (c.beard === 2 ? 0.3 : 0.32)), c.beard === 2 ? hairM : mat(hairHex, { transparent: true, opacity: 0.35 }));
+        b.scale.set(FS[0], FS[1], FS[2]); G.add(b);
+    }
+    if (c.beard === 3 || c.beard === 2) [-1, 1].forEach((sd) => { const m = sph(0.13, hairM, 1.45, 0.5, 0.6, sd * 0.11, -0.25, surf(0, -0.25) + 0.07); m.rotation.z = -sd * 0.25; });
+    const cap = (r, th, rx) => { const m = new T.Mesh(new T.SphereGeometry(r, 40, 28, 0, Math.PI * 2, 0, th), hairM); m.scale.set(FS[0], FS[1], FS[2]); m.rotation.x = rx === undefined ? -0.55 : rx; G.add(m); return m; };
+    const fringe = (n, y0, big) => { for (let i = -n; i <= n; i++) { const x = i * (big ? 0.19 : 0.23), y = y0 - Math.abs(i) * 0.035; sph(0.2, hairM, big ? 1.0 : 1.1, big ? 1.1 : 0.7, 0.7, x, y, surf(x, y) + 0.03); } };
+    const h = c.hair;
+    if (h === 1 || h === 3 || h === 4 || h === 5 || h === 6 || h === 10 || h === 11) cap(1.06, Math.PI * 0.5);
+    if (h === 1) fringe(2, 0.62);
+    if (h === 2) cap(1.035, Math.PI * 0.5);
+    if (h === 3) { sph(1, hairM, FS[0] * 0.98, 1.55, 0.72, 0, -0.55, -0.35); [-1, 1].forEach((sd) => sph(0.35, hairM, 0.6, 1.7, 0.6, sd * FS[0] * 0.95, -0.5, 0.05)); }
+    if (h === 4) { sph(1, hairM, FS[0] * 1.02, 0.78, 0.95, 0, -0.1, -0.2); [-1, 1].forEach((sd) => sph(0.4, hairM, 0.7, 1, 0.8, sd * FS[0], -0.2, 0)); fringe(2, 0.6); }
+    if (h === 5) sph(0.38, hairM, 1, 1, 1, 0, 1.2 * FS[1], -0.2);
+    if (h === 6) { const q = sph(0.3, hairM, 1, 1.9, 0.8, 0, -0.1, -1.12); q.rotation.x = 0.45; tor(0.17, 0.05, mat("#FB7185"), 0, 0.5, -1.0).rotation.x = 0.3; }
+    if (h === 7) { cap(1.02, Math.PI * 0.46, -0.6); for (let i = 0; i < 26; i++) { const yy = 0.98 - (i / 25) * 0.72, rad = Math.sqrt(1 - yy * yy) * 1.04, ph = i * 2.399, x = Math.cos(ph) * rad * FS[0], z = Math.sin(ph) * rad * FS[2]; if (z > 0.2 && yy < 0.7) continue; sph(0.27, hairM, 1, 1, 1, x, yy * FS[1] * 1.02, z); } }
+    if (h === 8) { cap(1.03, Math.PI * 0.46, -0.5); for (let i = 0; i < 7; i++) { const a = 1.0 - i * 0.3, m = sph(0.22, hairM, 0.38, 1.25, 0.8, 0, Math.cos(a) * 1.08 * FS[1], Math.sin(a) * 1.08 * FS[2]); m.rotation.x = a; } }
+    if (h === 9) sph(1, hairM, 1.25, 1.1, 1.0, 0, 0.58, -0.36).scale.multiplyScalar(1.25);
+    if (h === 10) [-1, 1].forEach((sd) => { const q = sph(0.3, hairM, 0.8, 1.6, 0.8, sd * 1.05, -0.2, -0.12); q.rotation.z = sd * 0.3; tor(0.15, 0.05, mat("#FB7185"), sd * 0.98, 0.45, -0.1).rotation.y = Math.PI / 2; });
+    if (h === 11) { fringe(3, 0.5, true); [-1, 1].forEach((sd) => sph(0.3, hairM, 0.55, 1.5, 0.6, sd * FS[0] * 0.95, -0.35, 0.1)); }
+    if (h === 12) { cap(1.03, Math.PI * 0.46, -0.5); for (let i = 0; i < 11; i++) { const th = 0.25 + (i % 4) * 0.28, ph = i * 2.4, d = new T.Vector3(Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)); if (d.z > 0.35 && d.y < 0.75) continue; const m = new T.Mesh(new T.ConeGeometry(0.17, 0.6, 8), hairM); m.position.set(d.x * 1.0 * FS[0], d.y * 1.05 * FS[1], d.z * FS[2]); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d); G.add(m); } }
+    const accent = mat(shirtHex, { roughness: 0.5 });
+    if (c.glasses) {
+        const fm = mat(c.glasses === 3 ? "#111111" : "#2B2B33", { metalness: 0.3, roughness: 0.3 });
+        [-1, 1].forEach((sd) => {
+            const ex = sd * 0.38, z = surf(ex, 0.12) + 0.1;
+            if (c.glasses === 3) sph(0.27, mat("#0b0b10", { roughness: 0.1, metalness: 0.2 }), 1.05, 0.8, 0.22, ex, 0.12, z + 0.02);
+            const r = tor(0.26, 0.032, fm, ex, 0.12, z); if (c.glasses === 2) r.scale.set(1.1, 0.85, 1);
+        });
+        box(0.18, 0.035, 0.035, fm, 0, 0.15, surf(0, 0.15) + 0.1);
+    }
+    if (c.hat === 1) { const m = new T.Mesh(new T.SphereGeometry(1.12, 40, 24, 0, Math.PI * 2, 0, Math.PI * 0.5), accent); m.scale.set(FS[0], FS[1], FS[2]); m.rotation.x = -0.2; m.position.y = 0.06; G.add(m); const v = new T.Mesh(new T.CylinderGeometry(0.72, 0.72, 0.06, 32, 1, false, -Math.PI / 2, Math.PI), accent); v.position.set(0, 0.56, 0.98); v.rotation.x = 0.18; G.add(v); }
+    if (c.hat === 2) { const m = new T.Mesh(new T.SphereGeometry(1.14, 40, 24, 0, Math.PI * 2, 0, Math.PI * 0.55), accent); m.scale.set(FS[0], FS[1], FS[2]); m.rotation.x = -0.15; G.add(m); sph(0.22, white, 1, 1, 1, 0, 1.26 * FS[1], -0.05); }
+    if (c.hat === 3) { const m = tor(1.03, 0.09, accent, 0, 0.52, -0.02); m.rotation.x = Math.PI / 2 - 0.3; m.scale.set(FS[0], FS[2], 1); }
+    if (c.hat === 4) { const a = tor(1.14, 0.07, accent, 0, 0.02, 0, Math.PI); a.scale.set(FS[0] * 1.0, FS[1] * 1.0, 1); [-1, 1].forEach((sd) => { const cu = new T.Mesh(new T.CylinderGeometry(0.3, 0.3, 0.2, 24), accent); cu.rotation.z = Math.PI / 2; cu.position.set(sd * (FS[0] + 0.1), -0.02, 0); G.add(cu); }); }
+    if (c.hat === 5) { const r = tor(0.8, 0.07, gold, 0, 0.92 * FS[1], 0); r.rotation.x = Math.PI / 2; for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5, k = new T.Mesh(new T.ConeGeometry(0.15, 0.42, 4), gold); k.position.set(Math.cos(a) * 0.8, 0.92 * FS[1] + 0.22, Math.sin(a) * 0.8); G.add(k); } }
+    return G;
+}
+function av3Lights(T, sc) {
+    sc.add(new T.HemisphereLight(0xffffff, 0x8899aa, 0.95));
+    const k = new T.DirectionalLight(0xffffff, 0.75); k.position.set(2, 3, 5); sc.add(k);
+    const r = new T.DirectionalLight(0xffd6a8, 0.35); r.position.set(-3, 2, -2); sc.add(r);
+}
+function av3Cam(T) { const cam = new T.PerspectiveCamera(28, 1, 0.1, 60); cam.position.set(0, -0.2, 9.6); cam.lookAt(0, -0.5, 0); return cam; }
+function av3BgCss(hex, st) { return st === 0 ? hex : st === 1 ? "linear-gradient(135deg," + hex + "," + hex + "88)" : "radial-gradient(circle at 50% 35%," + hex + "," + hex + "99)"; }
+let __av3R = null;
+function av3Render(T, c, o) {
+    if (!__av3R) __av3R = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
+    const R = __av3R;
+    R.setPixelRatio(1);
+    R.setSize(o.size, o.size, false);
+    R.setClearColor(0x000000, 0);
+    const sc = new T.Scene();
+    av3Lights(T, sc);
+    const g = av3Build(T, c);
+    g.rotation.y = o.rotY || 0;
+    sc.add(g);
+    R.render(sc, av3Cam(T));
+    let url;
+    if (o.bg) {
+        const cv = document.createElement("canvas");
+        cv.width = cv.height = o.size;
+        const x = cv.getContext("2d");
+        const st = o.bgStyle === undefined ? 1 : o.bgStyle;
+        let f = o.bg;
+        if (st === 1) { f = x.createLinearGradient(0, 0, o.size, o.size); f.addColorStop(0, o.bg); f.addColorStop(1, o.bg + "88"); }
+        if (st === 2) { f = x.createRadialGradient(o.size / 2, o.size * 0.35, 0, o.size / 2, o.size * 0.35, o.size * 0.8); f.addColorStop(0, o.bg); f.addColorStop(1, o.bg + "99"); }
+        x.fillStyle = "#fff"; x.fillRect(0, 0, o.size, o.size);
+        x.fillStyle = f; x.fillRect(0, 0, o.size, o.size);
+        x.drawImage(R.domElement, 0, 0, o.size, o.size);
+        url = cv.toDataURL("image/jpeg", 0.9);
+    }
+    else { url = R.domElement.toDataURL("image/webp", 0.9); if (url.indexOf("data:image/webp") !== 0) url = R.domElement.toDataURL("image/png"); }
+    av3Dispose(g);
+    return url;
+}
+const AV3_POSES = [["Content", {}, 0.2], ["Mort de rire", { mouth: 1, eyes: 2 }, 0.15], ["Surpris", { mouth: 4, brows: 2, eyes: 1 }, 0], ["Cool", { glasses: 3 }, 0.25], ["Langue", { mouth: 3 }, -0.2], ["F\u00E2ch\u00E9", { mouth: 2, brows: 1 }, 0], ["Endormi", { eyes: 3, mouth: 2, brows: 0 }, 0.1], ["Tout sourire", { mouth: 1, blush: 1 }, -0.15]];
+function Avatar3DStickers({ me, cfg3, onSend, onClose }) {
+    const [imgs, setImgs] = useState(null);
+    const [err, setErr] = useState(false);
+    useEffect(() => {
+        let on = true;
+        loadThree().then((T) => { if (!on) return; setImgs(AV3_POSES.map((p) => ({ label: p[0], url: av3Render(T, Object.assign({}, cfg3, p[1]), { size: 256, bg: null, rotY: p[2] }) }))); }).catch(() => setErr(true));
+        return () => { on = false; };
+    }, []);
+    return React.createElement(Sheet, { title: "\uD83E\uDDCD Mon avatar en sticker", onClose: onClose },
+        err ? React.createElement("p", { className: "text-sm", style: { color: "var(--muted)" } }, "Impossible de charger la 3D (v\u00E9rifie ta connexion).") : !imgs ? React.createElement("div", { className: "text-sm", style: { color: "var(--muted)" } }, "Cr\u00E9ation des stickers...") : React.createElement("div", { className: "grid grid-cols-3 gap-3" }, imgs.map((m) => React.createElement("button", { key: m.label, onClick: () => { onSend(m.url); onClose(); }, className: "flex flex-col items-center gap-1" }, React.createElement("img", { src: m.url, alt: m.label, style: { width: "100%", aspectRatio: "1", objectFit: "contain", borderRadius: 14, background: "var(--card)", border: "1px solid var(--line2)" } }), React.createElement("span", { className: "text-[10px]", style: { color: "var(--muted)" } }, m.label)))));
+}
+function Avatar3DBuilder({ me, onSave, onClose }) {
+    useBack(true, onClose);
+    const host = useRef(null);
+    const [T, setT] = useState(null);
+    const [err, setErr] = useState(false);
+    const [c, setC] = useState(() => Object.assign({}, AV3_DEF, (AVATARS[me.id] && AVATARS[me.id].cfg3d) || {}));
+    const [tab, setTab] = useState("face");
+    const cref = useRef(c);
+    cref.current = c;
+    useEffect(() => { loadThree().then(setT).catch(() => setErr(true)); }, []);
+    useEffect(() => {
+        if (!T || !host.current) return;
+        const ren = new T.WebGLRenderer({ alpha: true, antialias: true });
+        const W = 250;
+        ren.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+        ren.setSize(W, W);
+        ren.domElement.style.touchAction = "none";
+        ren.domElement.style.cursor = "grab";
+        host.current.appendChild(ren.domElement);
+        const sc = new T.Scene();
+        av3Lights(T, sc);
+        const cam = av3Cam(T);
+        let grp = null, built = "", rot = 0.25, drag = null, raf = 0;
+        const rebuild = () => { if (grp) { sc.remove(grp); av3Dispose(grp); } grp = av3Build(T, cref.current); sc.add(grp); built = JSON.stringify(cref.current); };
+        const loop = () => {
+            raf = requestAnimationFrame(loop);
+            if (built !== JSON.stringify(cref.current)) rebuild();
+            if (!drag) rot += (Math.sin(Date.now() / 1500) * 0.45 - rot) * 0.04;
+            grp.rotation.y = rot;
+            ren.render(sc, cam);
+        };
+        const d = ren.domElement;
+        d.addEventListener("pointerdown", (e) => { drag = { x: e.clientX }; try { d.setPointerCapture(e.pointerId); } catch (x) { } });
+        d.addEventListener("pointermove", (e) => { if (drag) { rot += (e.clientX - drag.x) * 0.012; drag.x = e.clientX; } });
+        const stop = () => { drag = null; };
+        d.addEventListener("pointerup", stop);
+        d.addEventListener("pointercancel", stop);
+        rebuild();
+        loop();
+        return () => { cancelAnimationFrame(raf); if (grp) av3Dispose(grp); try { host.current && host.current.removeChild(d); } catch (e) { } ren.dispose(); };
+    }, [T]);
+    const set = (k, v) => setC((p) => Object.assign({}, p, { [k]: v }));
+    const sw = (k, arr) => React.createElement("div", { className: "flex gap-2 flex-wrap mb-3" }, arr.map((hex, i) => React.createElement("button", { key: i, onClick: () => set(k, i), "aria-label": "Couleur " + (i + 1), className: "w-9 h-9 rounded-full", style: { background: hex, outline: c[k] === i ? "3px solid var(--fg)" : "1px solid var(--line2)", outlineOffset: 2 } })));
+    const ch = (k, names) => React.createElement("div", { className: "flex gap-2 flex-wrap mb-3" }, names.map((n, i) => React.createElement("button", { key: i, onClick: () => set(k, i), className: "px-3 py-1.5 rounded-full text-xs font-semibold", style: c[k] === i ? { background: "var(--accent)", color: "var(--on-accent)" } : { background: "var(--card)", border: "1px solid var(--line)" } }, n)));
+    const lab = (t) => React.createElement("div", { className: "text-[10px] uppercase tracking-widest mb-1.5", style: { color: "var(--muted)" } }, t);
+    const tabs = [["face", "Visage"], ["hair", "Cheveux"], ["eyes", "Yeux"], ["mouth", "Bouche"], ["beard", "Barbe"], ["acc", "Accessoires"], ["top", "Haut"], ["bg", "Fond"]];
+    const save = () => { if (!T) return; const url = av3Render(T, c, { size: 256, bg: AV3.bg[c.bg], bgStyle: c.bgs, rotY: 0.18 }); onSave({ img: url, cfg3d: c, bg: AV3.bg[c.bg] }); };
+    return React.createElement("div", { className: "fixed inset-0 z-[95] flex flex-col stSafeTop", style: { background: "var(--bg)", color: "var(--fg)" } },
+        React.createElement("div", { className: "flex items-center justify-between p-4" }, React.createElement("div", { className: "font-semibold text-lg" }, "Mon avatar 3D"), React.createElement("button", { onClick: onClose, className: "w-10 h-10 rounded-full text-lg flex items-center justify-center", style: { background: "var(--card2)", border: "1px solid var(--line)" }, "aria-label": "Fermer" }, "\u2715")),
+        React.createElement("div", { className: "flex justify-center" }, React.createElement("div", { style: { width: 250, height: 250, borderRadius: 32, overflow: "hidden", background: av3BgCss(AV3.bg[c.bg], c.bgs), display: "flex", alignItems: "center", justifyContent: "center" } },
+            err ? React.createElement("div", { className: "text-xs text-center p-4", style: { color: "var(--fg)" } }, "Impossible de charger la 3D. V\u00E9rifie ta connexion.") : !T ? React.createElement("div", { className: "text-xs", style: { color: "var(--fg)" } }, "Chargement 3D...") : React.createElement("div", { ref: host, style: { width: 250, height: 250 } }))),
+        React.createElement("div", { className: "text-[11px] text-center mt-1", style: { color: "var(--muted)" } }, "Fais glisser pour tourner"),
+        React.createElement("div", { className: "flex gap-2 overflow-x-auto px-4 py-3 stScroll" }, tabs.map((t) => React.createElement("button", { key: t[0], onClick: () => setTab(t[0]), className: "shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold", style: tab === t[0] ? { background: "var(--fg)", color: "var(--bg)" } : { background: "var(--card)", border: "1px solid var(--line)" } }, t[1]))),
+        React.createElement("div", { className: "flex-1 overflow-y-auto px-4 pb-4" },
+            tab === "face" && React.createElement("div", null, lab("Peau"), sw("skin", AV3.skin), lab("Forme du visage"), ch("face", AV3.faces), lab("Nez"), ch("nose", AV3.noses), lab("Joues roses"), ch("blush", ["Non", "Oui"]), lab("Taches de rousseur"), ch("freck", ["Non", "Oui"])),
+            tab === "hair" && React.createElement("div", null, lab("Coiffure"), ch("hair", AV3.hairs), lab("Couleur"), sw("hairc", AV3.hair)),
+            tab === "eyes" && React.createElement("div", null, lab("Yeux"), ch("eyes", AV3.eyes), lab("Couleur des yeux"), sw("eyec", AV3.eye), lab("Cils"), ch("lash", ["Non", "Oui"]), lab("Sourcils"), ch("brows", AV3.brows)),
+            tab === "mouth" && React.createElement("div", null, lab("Bouche"), ch("mouth", AV3.mouths), lab("Couleur des l\u00E8vres"), sw("lips", AV3.lips)),
+            tab === "beard" && React.createElement("div", null, lab("Barbe"), ch("beard", AV3.beards), lab("Couleur (comme les cheveux)"), sw("hairc", AV3.hair)),
+            tab === "acc" && React.createElement("div", null, lab("Lunettes"), ch("glasses", AV3.glasses), lab("Chapeau, casque, couronne"), ch("hat", AV3.hats), lab("Boucles d'oreilles"), ch("ear", AV3.ears)),
+            tab === "top" && React.createElement("div", null, lab("Style du haut"), ch("top", AV3.tops), lab("Couleur du haut (et du chapeau)"), sw("shirt", AV3.shirt)),
+            tab === "bg" && React.createElement("div", null, lab("Couleur du fond"), sw("bg", AV3.bg), lab("Style du fond"), ch("bgs", AV3.bgs))),
+        React.createElement("div", { className: "flex gap-2 p-4", style: { borderTop: "1px solid var(--line)", paddingBottom: "calc(16px + env(safe-area-inset-bottom, 0px))" } },
+            React.createElement("button", { onClick: () => setC(av3Random()), className: "rounded-xl px-4 py-3 text-sm font-semibold", style: { background: "var(--card2)", border: "1px solid var(--line)" }, "aria-label": "Au hasard" }, "\uD83C\uDFB2"),
+            React.createElement("button", { onClick: onClose, className: "flex-1 rounded-xl py-3 text-sm font-semibold", style: { background: "var(--card2)", border: "1px solid var(--line)" } }, "Annuler"),
+            React.createElement("button", { onClick: save, disabled: !T, className: "flex-1 rounded-xl py-3 text-sm font-semibold", style: { background: "var(--accent)", color: "var(--on-accent)", opacity: T ? 1 : 0.5 } }, "Enregistrer")));
+}
 function AvatarStickerSheet({ me, onSend, onClose }) {
+    const cfg3 = AVATARS[me.id] && AVATARS[me.id].cfg3d;
+    if (cfg3)
+        return React.createElement(Avatar3DStickers, { me: me, cfg3: cfg3, onSend: onSend, onClose: onClose });
     const cfg = AVATARS[me.id] && AVATARS[me.id].cfg;
     return (React.createElement(Sheet, { title: "\uD83E\uDDCD Mon avatar en sticker", onClose: onClose }, !cfg ? React.createElement("p", { className: "text-sm", style: { color: "var(--muted)" } }, "Cr\u00E9e d'abord ton avatar : R\u00E9glages \u2192 Avatar \u2192 \u00AB Cr\u00E9er mon avatar \u00BB.") : (React.createElement("div", { className: "grid grid-cols-4 gap-2" }, AV_MOODS.map((mo) => {
         const c = Object.assign({}, cfg, { mouth: mo.mouth, eyes: mo.eyes, brows: mo.brows || cfg.brows });
@@ -2582,13 +2873,13 @@ const STICKERS = [
     { id: "hug", emoji: "🤗", label: "Câlin", anim: "stkBeat 1s ease-in-out infinite" },
 ];
 const THEME_TABLE = {
-    dark: { name: "🌙 Sombre", bg: "#0F1115", fg: "#F4F6F8", muted: "#8A93A3", card: "rgba(255,255,255,0.05)", card2: "rgba(255,255,255,0.07)", line: "rgba(255,255,255,0.09)", line2: "rgba(255,255,255,0.12)", glow: 22 },
+    dark: { name: "🌙 Sombre", bg: "#000000", fg: "#FFFFFF", muted: "#8E8E93", card: "#1C1C1E", card2: "#2C2C2E", line: "#38383A", line2: "#48484A", glow: 0 },
     amoled: { name: "⚫ Noir pur", bg: "#000000", fg: "#F4F6F8", muted: "#7C8493", card: "rgba(255,255,255,0.06)", card2: "rgba(255,255,255,0.09)", line: "rgba(255,255,255,0.1)", line2: "rgba(255,255,255,0.14)", glow: 16 },
     ocean: { name: "🌊 Océan", bg: "#08141F", fg: "#E6F4FF", muted: "#7FA1BA", card: "rgba(120,200,255,0.07)", card2: "rgba(120,200,255,0.1)", line: "rgba(120,200,255,0.12)", line2: "rgba(120,200,255,0.18)", glow: 24 },
     forest: { name: "🌲 Forêt", bg: "#0B1510", fg: "#E9F5EC", muted: "#86A593", card: "rgba(140,255,170,0.06)", card2: "rgba(140,255,170,0.09)", line: "rgba(140,255,170,0.11)", line2: "rgba(140,255,170,0.17)", glow: 22 },
     violet: { name: "🔮 Violet", bg: "#130F1F", fg: "#F1ECFF", muted: "#9A8FB8", card: "rgba(190,150,255,0.07)", card2: "rgba(190,150,255,0.1)", line: "rgba(190,150,255,0.12)", line2: "rgba(190,150,255,0.18)", glow: 26 },
     auto: { name: "🌓 Auto" },
-    light: { name: "☀️ Clair", light: true, bg: "#F6F8FA", fg: "#14181F", muted: "#5B6575", card: "rgba(0,0,0,0.04)", card2: "rgba(0,0,0,0.06)", line: "rgba(0,0,0,0.1)", line2: "rgba(0,0,0,0.14)", glow: 20 },
+    light: { name: "☀️ Clair", light: true, bg: "#F2F2F7", fg: "#000000", muted: "#6C6C70", card: "#FFFFFF", card2: "#E9E9EE", line: "#D1D1D6", line2: "#C7C7CC", glow: 0 },
 };
 function themeVars(p) {
     let key = p.theme;
@@ -2596,12 +2887,12 @@ function themeVars(p) {
         key = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
     const T = THEME_TABLE[key] || THEME_TABLE.dark;
     const base = {
-        "--accent": p.accent, "--on-accent": "#0F1115", "--bg": T.bg, "--fg": T.fg, "--muted": T.muted, "--card": T.card, "--card2": T.card2,
+        "--accent": (p.accent === "#2DD4BF" ? (T.light ? "#007AFF" : "#0A84FF") : p.accent), "--on-accent": (p.accent === "#2DD4BF" || p.accent === "#0A84FF" ? "#FFFFFF" : "#0F1115"), "--bg": T.bg, "--fg": T.fg, "--muted": T.muted, "--card": T.card, "--card2": T.card2,
         "--line": T.line, "--line2": T.line2,
     };
     THEME_NOW = Object.assign({}, base);
-    base["--glow"] = cm(p.accent, T.glow, T.bg);
-    base["--accent-text"] = T.light ? cm(p.accent, 55, "#000") : p.accent;
+    base["--glow"] = T.bg;
+    base["--accent-text"] = base["--accent"];
     THEME_NOW = Object.assign({}, base);
     return base;
 }
@@ -2914,19 +3205,23 @@ function Callout({ icon: Icon, title, tone, children }) {
             React.createElement("div", { className: "text-sm leading-relaxed", style: { color: "var(--muted)" } }, children))));
 }
 function Welcome({ onSelect }) {
-    return (React.createElement("div", { className: "h-full flex flex-col px-7 pt-14 wlc", style: { background: "radial-gradient(120% 70% at 50% -10%, var(--glow) 0%, var(--bg) 60%)", color: "var(--fg)" } },
-        React.createElement("div", { className: "wBlob wB1" }), React.createElement("div", { className: "wBlob wB2" }),
-        React.createElement("div", { className: "mb-8" },
-            React.createElement("div", { className: "w-20 h-20 rounded-3xl mb-6 flex items-center justify-center wLogo", style: { background: "linear-gradient(135deg, var(--accent), #FF6B5D)", boxShadow: "0 14px 40px -10px " + cm("var(--accent)", 70, "transparent") + "", transform: "rotate(-6deg)" } },
-                React.createElement(Send, { size: 28, color: "#0F1115" })),
-            React.createElement("h1", { className: "text-4xl font-bold tracking-tight", style: { background: "linear-gradient(90deg, var(--fg), var(--accent-text))", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "Sans-Trace"),
-            React.createElement("p", { className: "mt-2 text-sm", style: { color: "var(--muted)" } }, "Un compte prot\u00E9g\u00E9 par mot de passe. Pas de num\u00E9ro, pas d'e-mail."),
-            React.createElement("div", { className: "flex flex-wrap gap-2 mt-4" }, ["🔒 Chiffré", "👻 Sans trace", "🎬 Stories & vidéos"].map((t) => React.createElement("span", { key: t, className: "text-xs rounded-full px-3 py-1.5", style: { background: "var(--card)", border: "1px solid var(--line2)", color: "var(--fg)" } }, t)))),
-        React.createElement("button", { onClick: () => onSelect("signup"), className: "w-full rounded-2xl py-4 text-base font-semibold mb-3", style: { background: "linear-gradient(135deg, var(--accent), " + cm("var(--accent)", 78, "#3B82F6") + ")", color: "var(--on-accent)", boxShadow: "0 8px 22px -8px " + cm("var(--accent)", 65, "transparent") + "" } }, "Cr\u00E9er un compte"),
-        React.createElement("button", { onClick: () => onSelect("signin"), className: "w-full rounded-2xl py-4 text-base font-semibold", style: { background: "var(--card)", color: "var(--fg)", border: "1px solid var(--line2)" } }, "Se connecter"),
-        React.createElement(SupportButton, null),
-        React.createElement("div", { className: "mt-8" },
-            React.createElement(Callout, { icon: ShieldOff, tone: "warn", title: "\u00C0 savoir avant de commencer" }, "Le mot de passe est hach\u00E9 avant d'\u00EAtre stock\u00E9, mais cette appli reste un prototype sans vrai serveur : les donn\u00E9es restent techniquement lisibles par toute personne qui l'utilise. Ne r\u00E9utilise pas un mot de passe que tu utilises ailleurs."))));
+    const E = React.createElement;
+    const feat = [["🔒", "🔒 Chiffré"], ["👻", "👻 Sans trace"], ["🎬", "🎬 Stories & vidéos"]];
+    return (E("div", { className: "h-full flex flex-col wlc stWelcome", style: { color: "var(--fg)", padding: "0 28px", paddingTop: "24px", paddingBottom: "max(env(safe-area-inset-bottom), 20px)" } },
+        E("div", { className: "wBlob wB1" }), E("div", { className: "wBlob wB2" }),
+        E("div", { className: "flex-1 flex flex-col items-center justify-center text-center", style: { minHeight: 0 } },
+            E("div", { className: "wLogo", style: { width: 104, height: 104, borderRadius: 30, display: "flex", alignItems: "center", justifyContent: "center", background: "linear-gradient(145deg, var(--accent), " + cm("var(--accent)", 55, "#3B82F6") + ")", boxShadow: "0 12px 30px -16px " + cm("var(--accent)", 60, "transparent") + ", inset 0 1px 0 rgba(255,255,255,.3)" } },
+                E(Send, { size: 44, color: "#FFFFFF" })),
+            E("h1", { style: { fontSize: "clamp(36px, 9vw, 52px)", lineHeight: 1.05, fontWeight: 700, letterSpacing: "-0.03em", marginTop: 28 } }, "Sans-Trace"),
+            E("p", { style: { fontSize: 17, lineHeight: 1.4, color: "var(--muted)", marginTop: 12, maxWidth: 320 } }, "Un compte prot\u00E9g\u00E9 par mot de passe. Pas de num\u00E9ro, pas d'e-mail."),
+            E("div", { style: { width: "100%", maxWidth: 360, marginTop: 36, textAlign: "left" } }, feat.map((f) => E("div", { key: f[1], style: { display: "flex", alignItems: "center", gap: 14, padding: "12px 0" } },
+                E("span", { "aria-hidden": "true", style: { width: 44, height: 44, borderRadius: 13, flex: "0 0 44px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 21, background: "var(--card)", border: "1px solid var(--line)" } }, f[0]),
+                E("span", { style: { fontSize: 16, fontWeight: 600 } }, f[1].replace(/^\S+\s/, "")))))),
+        E("div", { style: { width: "100%", maxWidth: 420, margin: "0 auto" } },
+            E("button", { onClick: () => onSelect("signup"), style: { width: "100%", minHeight: 56, borderRadius: 16, fontSize: 17, fontWeight: 600, background: "var(--accent)", color: "var(--on-accent)" } }, "Cr\u00E9er un compte"),
+            E("button", { onClick: () => onSelect("signin"), style: { width: "100%", minHeight: 56, borderRadius: 16, fontSize: 17, fontWeight: 600, marginTop: 10, background: "var(--card)", color: "var(--fg)", border: "1px solid var(--line2)" } }, "Se connecter"),
+            E(SupportButton, null),
+            E("p", { style: { fontSize: 12, lineHeight: 1.45, color: "var(--muted)", textAlign: "center", marginTop: 16 } }, "Le mot de passe est hach\u00E9 avant d'\u00EAtre stock\u00E9, mais cette appli reste un prototype sans vrai serveur : les donn\u00E9es restent techniquement lisibles par toute personne qui l'utilise. Ne r\u00E9utilise pas un mot de passe que tu utilises ailleurs."))));
 }
 function SignUp({ onBack, onDone }) {
     const [step, setStep] = useState("form");
@@ -3428,10 +3723,40 @@ async function postVideo(me, blob, meta, onP) {
     list.push(Object.assign({ id, ts: Date.now(), n, mt: blob.type }, meta));
     return safeSet("vlist:" + me.id, JSON.stringify(list.slice(-30)), true);
 }
-async function loadVideoUrl(v) {
-    const parts = [];
-    for (let i = 0; i < v.n; i++) { const s = await safeGet("vc:" + v.id + ":" + i, true); if (!s) return null; parts.push(b64ToBlob(s, v.mt)); }
-    return URL.createObjectURL(new Blob(parts, { type: v.mt }));
+const __vidCache = new Map();
+const __vidKeep = new Set();
+async function loadVideoUrlRaw(v) {
+    const n = v.n, out = new Array(n);
+    let bad = false, next = 0;
+    const worker = async () => {
+        while (!bad) {
+            const i = next++;
+            if (i >= n) return;
+            const sd = await safeGet("vc:" + v.id + ":" + i, true);
+            if (!sd) { bad = true; return; }
+            out[i] = b64ToBlob(sd, v.mt);
+        }
+    };
+    await Promise.all(Array.from({ length: Math.max(1, Math.min(6, n)) }, worker));
+    if (bad) return null;
+    return URL.createObjectURL(new Blob(out, { type: v.mt }));
+}
+function evictVideos() {
+    for (const [id, pr] of __vidCache) {
+        if (__vidCache.size <= 10) break;
+        if (__vidKeep.has(id)) continue;
+        __vidCache.delete(id);
+        pr.then((u) => { try { u && URL.revokeObjectURL(u); } catch (e) { } });
+    }
+}
+function loadVideoUrl(v) {
+    let pr = __vidCache.get(v.id);
+    if (!pr) {
+        pr = loadVideoUrlRaw(v).then((u) => { if (!u) __vidCache.delete(v.id); return u; }).catch(() => { __vidCache.delete(v.id); return null; });
+        __vidCache.set(v.id, pr);
+        evictVideos();
+    }
+    return pr;
 }
 async function loadFluxAll(me, feed) {
     const ids = (await getFriendIds(me)).concat([me.id]);
@@ -3448,7 +3773,7 @@ async function loadFluxAll(me, feed) {
 }
 function StoryVid({ v }) {
     const [u, setU] = React.useState(null), r = React.useRef(null);
-    React.useEffect(() => { let ok = true; loadVideoUrl(v).then((x) => { if (ok) setU(x || "x"); }); return () => { ok = false; }; }, []);
+    React.useEffect(() => { let ok = true; loadVideoUrlRaw(v).then((x) => { if (ok) setU(x || "x"); }); return () => { ok = false; }; }, []);
     React.useEffect(() => { const e = r.current; if (e) e.play().catch(() => { e.muted = true; e.play().catch(() => { }); }); }, [u]);
     return RE("div", { className: "w-full h-full flex items-center justify-center", style: { color: "#fff" } }, !u ? RE(Loader2, { size: 22, className: "animate-spin" }) : u === "x" ? "Vidéo indisponible" : RE("video", { ref: r, src: u, loop: true, playsInline: true, style: { maxWidth: "100%", maxHeight: "100%" } }));
 }
@@ -3459,10 +3784,11 @@ function PromoCard({ onOpen }) {
         RE("div", { className: "text-sm mb-5", style: { opacity: 0.9 } }, "Vidéos 2× plus longues, stories 48 h, filtres exclusifs, enregistrés illimités."),
         RE("button", { onClick: onOpen, className: "rounded-full px-6 py-3 font-semibold", style: { background: "#fff", color: "#111" } }, "Découvrir"));
 }
-function FluxCard({ me, x, active, flash, onDel }) {
+function FluxCard({ me, x, active, near, far, flash, onDel }) {
     const [url, setUrl] = React.useState(null), [likes, setLikes] = React.useState(0), [liked, setLiked] = React.useState(false), [err, setErr] = React.useState(false);
     const vr = React.useRef(null);
-    React.useEffect(() => { if (x.kind !== "vid" || !active || url) return; let ok = true; loadVideoUrl(x).then((u) => { if (!ok) return; u ? setUrl(u) : setErr(true); }); return () => { ok = false; }; }, [active]);
+    React.useEffect(() => { if (x.kind !== "vid" || !(active || near) || url) return; let ok = true; loadVideoUrl(x).then((u) => { if (!ok) return; u ? setUrl(u) : setErr(true); }); return () => { ok = false; }; }, [active, near]);
+    React.useEffect(() => { if (far && url) setUrl(null); }, [far]);
     React.useEffect(() => { if (x.kind !== "vid") return; safeList("vl:" + x.id + ":").then((k) => { setLikes(k.length); setLiked(k.indexOf("vl:" + x.id + ":" + me.id) !== -1); }); }, [x.id]);
     React.useEffect(() => { const v = vr.current; if (!v) return; if (active) v.play().catch(() => { v.muted = true; v.play().catch(() => { }); }); else v.pause(); }, [active, url]);
     const like = async () => { const k = "vl:" + x.id + ":" + me.id; if (liked) { await safeDelete(k, true); setLikes(likes - 1); } else { await safeSet(k, "1", true); setLikes(likes + 1); } setLiked(!liked); };
@@ -3482,7 +3808,7 @@ function FluxCard({ me, x, active, flash, onDel }) {
     const toggleHl = async () => { const l = parseList(await safeGet("vlist:" + me.id, true)), v = l.filter((q) => q.id === x.id)[0]; if (!v) return; if (!v.hl && !myPlus && l.filter((q) => q.hl).length >= 3) { flash("⭐ Limite de 3 vidéos « À la une » : Plus = illimité"); return; } v.hl = v.hl ? 0 : 1; await safeSet("vlist:" + me.id, JSON.stringify(l), true); setHlOn(!!v.hl); flash(v.hl ? "📌 Ajoutée à « À la une »" : "Retirée de « À la une »"); };
     const long = x.kind === "vid" && x.lg, it = x.it;
     return RE("div", { className: "fluxCard", style: { height: "100%", scrollSnapAlign: "start", scrollSnapStop: "always", position: "relative", background: "#000", color: "#fff", overflow: "hidden" } },
-        x.kind === "vid" && (url ? RE("video", { ref: vr, src: url, loop: true, playsInline: true, controls: !!long, onClick: (e) => { if (!long) { const v = e.currentTarget; v.paused ? v.play() : v.pause(); } }, style: { width: "100%", height: "100%", objectFit: long ? "contain" : "cover" } }) : RE("div", { className: "flex h-full items-center justify-center text-sm opacity-70" }, err ? "Vidéo indisponible" : "Chargement…")),
+        x.kind === "vid" && (url ? RE("video", { ref: vr, src: url, loop: true, playsInline: true, preload: "auto", controls: !!long, onClick: (e) => { if (!long) { const v = e.currentTarget; v.paused ? v.play() : v.pause(); } }, style: { width: "100%", height: "100%", objectFit: long ? "contain" : "cover" } }) : RE("div", { className: "flex h-full items-center justify-center text-sm opacity-70" }, err ? "Vidéo indisponible" : "Chargement…")),
         x.kind === "story" && (it.k === "img" ? RE("img", { src: it.c, alt: "", style: { width: "100%", height: "100%", objectFit: "cover", filter: fcss(it.fl) } }) : RE("div", { className: "flex h-full items-center justify-center p-8 text-center text-2xl", style: Object.assign({ background: "linear-gradient(160deg,#1d4e89,#7b2d8e)" }, storyTxt(it)) }, it.c)),
         RE("div", { style: { position: "absolute", left: 0, right: 0, bottom: 0, padding: "40px 16px 18px", background: "linear-gradient(transparent,rgba(0,0,0,.65))", pointerEvents: "none" } },
             RE("div", { className: "font-semibold" }, x.who, pl ? " ⭐" : "", x.hl ? " 📌" : "", x.kind === "story" ? " · story" : x.st ? " · story vidéo" : long ? " · vidéo longue" : "", RE("span", { className: "opacity-70 font-normal" }, " · " + timeAgoShort(x.ts))),
@@ -3666,6 +3992,7 @@ function FluxTab({ me, feed, flash }) {
     const items = []; if (base.length) for (let i = 0; i < n; i++) { const x = base[i % base.length]; if (!myPlus && i > 0 && i % 8 === 0) items.push({ kind: "promo", key: "pr" + i, id: "pr" + i });
         items.push(Object.assign({}, x, { key: x.id + "_" + Math.floor(i / base.length) + "_" + i })); }
     const onScroll = (e) => { const h = e.currentTarget.clientHeight, i = Math.round(e.currentTarget.scrollTop / h); if (i !== cur) setCur(i); if (i >= n - 3) setN(n + 6); };
+    React.useEffect(() => { __vidKeep.clear(); for (let k = -4; k <= 4; k++) { const y = items[cur + k]; if (y && y.kind === "vid") { __vidKeep.add(y.id); if (k >= 0 && k <= 2) loadVideoUrl(y); } } }, [cur, all, filt, n]);
     const del = async (x) => { const l = parseList(await safeGet("vlist:" + me.id, true)).filter((v) => v.id !== x.id); l.length ? await safeSet("vlist:" + me.id, JSON.stringify(l), true) : await safeDelete("vlist:" + me.id, true); const ks = await safeList("vc:" + x.id + ":"); await Promise.all(ks.map((k) => safeDelete(k, true))); setVer(ver + 1); };
     return RE("div", { className: "h-full relative", style: { background: "#000" } },
         ps && RE(PlusSheet, { me, flash, onClose: () => setPs(false) }),
@@ -3675,7 +4002,7 @@ function FluxTab({ me, feed, flash }) {
             RE("button", { onClick: () => setCam(true), className: "rounded-full px-4 py-2 text-sm font-semibold", style: { background: "var(--accent)", color: "var(--on-accent)" } }, "🎥 Créer")),
         !all ? RE("div", { className: "h-full flex items-center justify-center", style: { color: "#fff" } }, RE(Loader2, { size: 22, className: "animate-spin" }))
             : !items.length ? RE("div", { className: "h-full flex flex-col items-center justify-center text-center p-8", style: { color: "#fff" } }, RE("div", { className: "text-5xl mb-3" }, "🎬"), RE("div", { className: "font-semibold" }, "Rien à regarder pour l'instant"), RE("div", { className: "text-sm opacity-70 mt-1" }, "Crée une vidéo ou invite des amis."))
-                : RE("div", { ref: box, onScroll, style: { height: "100%", overflowY: "scroll", scrollSnapType: "y mandatory", overscrollBehavior: "contain" } }, items.map((x, i) => RE("div", { key: x.key, style: { height: "100%" } }, x.kind === "promo" ? RE(PromoCard, { onOpen: () => setPs(true) }) : RE(FluxCard, { me, x, active: i === cur, flash, onDel: del })))));
+                : RE("div", { ref: box, onScroll, style: { height: "100%", overflowY: "scroll", scrollSnapType: "y mandatory", overscrollBehavior: "contain" } }, items.map((x, i) => RE("div", { key: x.key, style: { height: "100%" } }, x.kind === "promo" ? RE(PromoCard, { onOpen: () => setPs(true) }) : RE(FluxCard, { me, x, active: i === cur, near: Math.abs(i - cur) <= 2, far: Math.abs(i - cur) > 4, flash, onDel: del })))));
 }
 
 function CommentsSheet({ me, x, onClose, flash }) {
@@ -3737,21 +4064,21 @@ function ModPanel({ me, onClose, flash }) {
     const delVid = async (r) => { const l = parseList(await safeGet("vlist:" + r.vu, true)).filter((v) => v.id !== r.vid); l.length ? await safeSet("vlist:" + r.vu, JSON.stringify(l), true) : await safeDelete("vlist:" + r.vu, true); const ks = await safeList("vc:" + r.vid + ":"); await Promise.all(ks.map((k) => safeDelete(k, true))); await safeDelete(r.key, true); flash("Vidéo supprimée"); load(); };
     const addMod = async () => { const id = await safeGet("codeIndex:" + code.trim().toUpperCase(), true); if (!id) { flash("Code introuvable"); return; } const ml = parseList(await safeGet("mods", true)); if (ml.indexOf(id) === -1) await safeSet("mods", JSON.stringify(ml.concat([id])), true); setCode(""); load(); };
     const rmMod = async (id) => { const ml = parseList(await safeGet("mods", true)).filter((x) => x !== id); await safeSet("mods", JSON.stringify(ml), true); load(); };
-    const bt = (t, f, c) => RE("button", { onClick: f, className: "rounded-full px-3 py-1.5 text-xs font-semibold", style: { background: c || "var(--line2)", color: "var(--fg)" } }, t);
-    return RE("div", { style: { position: "fixed", inset: 0, zIndex: 86, background: "var(--bg)", color: "var(--fg)", display: "flex", flexDirection: "column" } },
-        RE("div", { className: "flex items-center justify-between p-4" }, RE("div", { className: "font-semibold text-lg" }, "🛡️ Modération"), RE("button", { onClick: sel ? () => setSel(null) : onClose, className: "text-xl" }, sel ? "←" : "✕")),
+    const bt = (t, f, c) => RE("button", { onClick: f, className: "rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0", style: { background: c || "var(--line2)", color: "var(--fg)" } }, t);
+    return RE("div", { className: "stModalBack", onClick: onClose }, RE("div", { className: "stModal", onClick: (e) => e.stopPropagation() },
+        RE("div", { className: "flex items-center justify-between p-4" }, RE("div", { className: "font-semibold text-lg" }, "🛡️ Modération"), RE("button", { onClick: sel ? () => setSel(null) : onClose, className: "w-10 h-10 rounded-full text-lg flex items-center justify-center shrink-0", style: { background: "var(--card2)", border: "1px solid var(--line)" }, "aria-label": "Fermer" }, sel ? "←" : "✕")),
         sel ? RE("div", { className: "flex-1 overflow-y-auto px-4 pb-6" },
             RE("div", { className: "font-semibold" }, sel.name, sel.ban ? " · 🚫 bloqué" : ""), RE("div", { className: "text-xs mb-2", style: { color: "var(--muted)" } }, sel.members.length + " membres · seuls les groupes sont visibles, pas les discussions privées"),
             RE("div", { className: "flex gap-2 flex-wrap mb-3" }, bt("Bloquer 24 h", () => ban(sel, 864e5)), bt("Bloquer 7 j", () => ban(sel, 6048e5)), bt("Bloquer (sans limite)", () => ban(sel, 0)), sel.ban && bt("Débloquer", () => unban(sel), "var(--accent)")),
             !msgs ? RE(Loader2, { size: 18, className: "animate-spin" }) : msgs.filter((m) => m.type !== "system").map((m, i) => RE("div", { key: i, className: "text-sm mb-1.5" }, RE("b", null, (nm[m.from] || "?") + " "), m.type === "text" ? m.content : "[" + (m.type || "média") + "]", RE("span", { className: "text-xs", style: { color: "var(--muted)" } }, " · " + timeAgoShort(m.ts)))))
             : RE(React.Fragment, null,
-                RE("div", { className: "flex gap-2 px-4 mb-3" }, bt("🚩 Signalements" + (reps ? " (" + reps.length + ")" : ""), () => setTab("rep"), tab === "rep" ? "var(--accent)" : null), bt("👥 Groupes", () => setTab("grp"), tab === "grp" ? "var(--accent)" : null), me.id === ADMIN_ID && bt("👑 Admins", () => setTab("adm"), tab === "adm" ? "var(--accent)" : null), adm && bt("🛡️ Modérateurs", () => setTab("mod"), tab === "mod" ? "var(--accent)" : null), adm && bt("⭐ Plus", () => setTab("plus"), tab === "plus" ? "var(--accent)" : null)),
+                RE("div", { className: "flex gap-2 px-4 mb-3 overflow-x-auto stScroll" }, bt("🚩 Signalements" + (reps ? " (" + reps.length + ")" : ""), () => setTab("rep"), tab === "rep" ? "var(--accent)" : null), bt("👥 Groupes", () => setTab("grp"), tab === "grp" ? "var(--accent)" : null), me.id === ADMIN_ID && bt("👑 Admins", () => setTab("adm"), tab === "adm" ? "var(--accent)" : null), adm && bt("🛡️ Modérateurs", () => setTab("mod"), tab === "mod" ? "var(--accent)" : null), adm && bt("⭐ Plus", () => setTab("plus"), tab === "plus" ? "var(--accent)" : null)),
                 RE("div", { className: "flex-1 overflow-y-auto px-4 pb-6" },
                     tab === "adm" && me.id === ADMIN_ID && RE(AdminsAdmin, { flash }),
                     tab === "plus" && adm && RE(PlusAdmin, { flash }),
                     tab === "rep" && (!reps ? RE(Loader2, { size: 18, className: "animate-spin" }) : !reps.length ? RE("div", { className: "text-sm", style: { color: "var(--muted)" } }, "Aucun signalement.") : reps.map((r) => RE("div", { key: r.key, className: "rounded-2xl p-3 mb-2 text-sm", style: { border: "1px solid var(--line2)" } }, RE("div", { className: "font-semibold" }, (r.vid ? "🎬 " : "Groupe ") + "« " + r.gname + " »"), RE("div", { className: "text-xs mb-1", style: { color: "var(--muted)" } }, "par " + r.byName + " · " + timeAgoShort(r.ts)), r.why, RE("div", { className: "flex gap-2 mt-2" }, r.vid ? bt("Supprimer la vidéo", () => delVid(r)) : bt("Voir le groupe", () => { const g = (grs || []).filter((x) => x.id === r.gid)[0]; g ? open(g) : flash("Groupe supprimé"); }), bt("Classer", () => delRep(r)))))),
                     tab === "grp" && (!grs ? RE(Loader2, { size: 18, className: "animate-spin" }) : grs.map((g) => RE("button", { key: g.id, onClick: () => open(g), className: "w-full text-left rounded-2xl p-3 mb-2 text-sm", style: { border: "1px solid var(--line2)" } }, RE("b", null, g.name), g.ban ? " 🚫" : "", RE("span", { style: { color: "var(--muted)" } }, " · " + g.members.length + " membres")))),
-                    tab === "mod" && RE("div", null, RE("div", { className: "text-xs mb-2", style: { color: "var(--muted)" } }, "Un modérateur voit les groupes et les signalements, et peut bloquer un groupe."), mods.map((m) => RE("div", { key: m.id, className: "flex items-center justify-between rounded-2xl p-3 mb-2 text-sm", style: { border: "1px solid var(--line2)" } }, m.w, bt("Retirer", () => rmMod(m.id)))), RE("div", { className: "flex gap-2 mt-2" }, RE("input", { value: code, onChange: (e) => setCode(e.target.value), placeholder: "Code ami du modérateur", className: "flex-1 rounded-full px-4 py-2 text-sm", style: { background: "transparent", color: "var(--fg)", border: "1px solid var(--line2)" } }), bt("Ajouter", addMod, "var(--accent)"))))));
+                    tab === "mod" && RE("div", null, RE("div", { className: "text-xs mb-2", style: { color: "var(--muted)" } }, "Un modérateur voit les groupes et les signalements, et peut bloquer un groupe."), mods.map((m) => RE("div", { key: m.id, className: "flex items-center justify-between rounded-2xl p-3 mb-2 text-sm", style: { border: "1px solid var(--line2)" } }, m.w, bt("Retirer", () => rmMod(m.id)))), RE("div", { className: "flex gap-2 mt-2" }, RE("input", { value: code, onChange: (e) => setCode(e.target.value), placeholder: "Code ami du modérateur", className: "flex-1 rounded-full px-4 py-2 text-sm", style: { background: "transparent", color: "var(--fg)", border: "1px solid var(--line2)" } }), bt("Ajouter", addMod, "var(--accent)")))))));
 }
 function plusOk(raw) { if (!raw) return false; const o = parseObj(raw); return !o.until || o.until > Date.now(); }
 function PlusSheet({ me, onClose, flash }) {
@@ -3895,7 +4222,7 @@ function FbWrap({ me, flash, children }) {
 }
 /* ===== v6 : onglet Jeux (Block Blast) ===== */
 const bbT = (fr, en) => (window.__a11y && window.__a11y.get().lang === "en" ? en : fr);
-const BB_COLORS = ["var(--accent)", "#FF7A59", "#F5B800", "#A78BFA", "#F472B6", "#60A5FA"];
+const BB_COLORS = ["#38BDF8", "#FB7185", "#FACC15", "#4ADE80", "#C084FC", "#FB923C"];
 const BB_SHAPES = [
     [[1]], [[1, 1]], [[1], [1]], [[1, 1, 1]], [[1], [1], [1]], [[1, 1, 1, 1]], [[1], [1], [1], [1]],
     [[1, 1, 1, 1, 1]], [[1], [1], [1], [1], [1]], [[1, 1], [1, 1]], [[1, 1, 1], [1, 1, 1], [1, 1, 1]],
@@ -4056,28 +4383,179 @@ function BlockBlastScreen({ onClose }) {
     return React.createElement("div", { className: "h-full flex flex-col stGameScreen" },
         React.createElement("div", { className: "flex items-center gap-3 px-4 pt-4 pb-2" },
             React.createElement("button", { onClick: onClose, className: "w-10 h-10 rounded-full flex items-center justify-center shrink-0", style: { background: "var(--card)", border: "1px solid var(--line)" }, "aria-label": "Retour" }, React.createElement(ArrowLeft, { size: 18 })),
-            React.createElement("div", { className: "flex-1 font-bold text-lg" }, "Block Blast")),
+            React.createElement("div", { className: "flex-1 font-bold text-lg" }, "Pose-Blocs")),
         React.createElement("div", { className: "flex-1 min-h-0 overflow-y-auto flex flex-col items-center justify-center gap-4 px-4 pb-6" },
             React.createElement("div", { className: "stGameScore" },
                 React.createElement("div", null, React.createElement("small", null, "Score"), React.createElement("b", null, sc.s)),
                 React.createElement("div", { className: "r" }, React.createElement("small", null, bbT("Record", "Best")), React.createElement("b", null, sc.b))),
             React.createElement("div", { ref: ref })));
 }
+function GameShell({ title, onClose, children }) {
+    useBack(true, onClose);
+    return React.createElement("div", { className: "h-full flex flex-col" },
+        React.createElement("div", { className: "flex items-center gap-3 px-4 pt-4 pb-2" },
+            React.createElement("button", { onClick: onClose, className: "w-10 h-10 rounded-full flex items-center justify-center shrink-0", style: { background: "var(--card)", border: "1px solid var(--line)" }, "aria-label": "Retour" }, React.createElement(ArrowLeft, { size: 18 })),
+            React.createElement("div", { className: "flex-1 font-bold text-lg" }, title)),
+        React.createElement("div", { className: "flex-1 min-h-0 overflow-y-auto flex flex-col items-center gap-4 px-4 pb-6 pt-2" }, children));
+}
+function gameBest(k, v) { try { const o = +localStorage.getItem(k) || 0; if (v > o) { localStorage.setItem(k, v); return v; } return o; } catch (e) { return v; } }
+function ScoreRow({ score, best, label }) {
+    return React.createElement("div", { className: "stGameScore" }, React.createElement("div", null, React.createElement("small", null, "Score"), React.createElement("b", null, score)), React.createElement("div", { className: "r" }, React.createElement("small", null, label || "Record"), React.createElement("b", null, best)));
+}
+function OverBox({ title, text, onAgain }) {
+    return React.createElement("div", { className: "text-center rounded-2xl px-6 py-4", style: { background: "var(--card)", border: "1px solid var(--line)" } }, React.createElement("div", { className: "font-bold text-lg" }, title), text && React.createElement("div", { className: "text-sm mb-3", style: { color: "var(--muted)" } }, text), React.createElement("button", { onClick: onAgain, className: "rounded-full px-6 py-2.5 text-sm font-bold mt-2", style: { background: "var(--accent)", color: "var(--on-accent)" } }, "Rejouer"));
+}
+function fuSlide(line) { const a = line.filter(Boolean); let sc = 0; for (let i = 0; i < a.length - 1; i++) if (a[i] === a[i + 1]) { a[i] *= 2; sc += a[i]; a.splice(i + 1, 1); } while (a.length < 4) a.push(0); return [a, sc]; }
+function fuMove(g, dir) {
+    let sc = 0, moved = false;
+    const n = g.map((r) => r.slice());
+    for (let i = 0; i < 4; i++) {
+        let line = dir < 2 ? n[i].slice() : n.map((r) => r[i]);
+        if (dir === 1 || dir === 3) line.reverse();
+        const rs = fuSlide(line);
+        const res = rs[0];
+        sc += rs[1];
+        if (dir === 1 || dir === 3) res.reverse();
+        for (let j = 0; j < 4; j++) { const old = dir < 2 ? n[i][j] : n[j][i]; if (old !== res[j]) moved = true; if (dir < 2) n[i][j] = res[j]; else n[j][i] = res[j]; }
+    }
+    return { g: n, sc: sc, moved: moved };
+}
+function fuAdd(g) { const e = []; g.forEach((r, y) => r.forEach((v, x) => { if (!v) e.push([y, x]); })); if (!e.length) return g; const q = e[(Math.random() * e.length) | 0]; const n = g.map((r) => r.slice()); n[q[0]][q[1]] = Math.random() < 0.9 ? 2 : 4; return n; }
+function fuNew() { let g = Array.from({ length: 4 }, () => [0, 0, 0, 0]); g = fuAdd(fuAdd(g)); return { g: g, score: 0, over: false }; }
+function fuDead(g) { for (let d = 0; d < 4; d++) if (fuMove(g, d).moved) return false; return true; }
+function FusionGame({ onClose }) {
+    const [S, setS] = useState(fuNew);
+    const [best, setBest] = useState(() => gameBest("st_fu_best", 0));
+    const sw = useRef(null);
+    const move = (d) => setS((p) => { if (p.over) return p; const r = fuMove(p.g, d); if (!r.moved) return p; const g = fuAdd(r.g); return { g: g, score: p.score + r.sc, over: fuDead(g) }; });
+    useEffect(() => { const k = (e) => { const d = { ArrowLeft: 0, ArrowRight: 1, ArrowUp: 2, ArrowDown: 3 }[e.key]; if (d !== undefined) { e.preventDefault(); move(d); } }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
+    useEffect(() => { setBest(gameBest("st_fu_best", S.score)); }, [S.score]);
+    const col = (v) => v < 8 ? ["#E8ECF2", "#15181d"] : ["hsl(" + ((Math.log2(v) * 41) % 360) + ",70%,56%)", "#fff"];
+    return React.createElement(GameShell, { title: "Fusion", onClose: onClose },
+        React.createElement(ScoreRow, { score: S.score, best: best }),
+        React.createElement("div", { onPointerDown: (e) => { sw.current = { x: e.clientX, y: e.clientY }; }, onPointerUp: (e) => { const a = sw.current; sw.current = null; if (!a) return; const dx = e.clientX - a.x, dy = e.clientY - a.y; if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return; move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 0) : (dy > 0 ? 3 : 2)); }, style: { touchAction: "none", userSelect: "none", display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 8, padding: 8, width: "min(92vw,46vh,380px)", aspectRatio: "1", background: "var(--card)", border: "1px solid var(--line2)", borderRadius: 20 } },
+            S.g.flat().map((v, i) => { const c = v ? col(v) : ["var(--card2)", "transparent"]; return React.createElement("div", { key: i, style: { background: c[0], color: c[1], borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: v > 999 ? 20 : v > 99 ? 26 : 32 } }, v || ""); })),
+        React.createElement("div", { className: "text-xs", style: { color: "var(--muted)" } }, "Glisse pour fusionner les tuiles identiques."),
+        S.over && React.createElement(OverBox, { title: "Partie termin\u00E9e", text: "Score : " + S.score, onAgain: () => setS(fuNew()) }));
+}
+const PA_EMO = ["\uD83D\uDC36", "\uD83D\uDC31", "\uD83E\uDD8A", "\uD83D\uDC38", "\uD83D\uDC3C", "\uD83E\uDD81", "\uD83D\uDC19", "\uD83E\uDD84", "\uD83C\uDF4E", "\uD83C\uDF55", "\uD83C\uDF69", "\u26BD"];
+function paNew() { const pool = PA_EMO.slice().sort(() => Math.random() - 0.5).slice(0, 8); return pool.concat(pool).sort(() => Math.random() - 0.5).map((e, i) => ({ id: i, e: e, open: false, done: false })); }
+function PairesGame({ onClose }) {
+    const [cards, setCards] = useState(paNew);
+    const [first, setFirst] = useState(null);
+    const [lock, setLock] = useState(false);
+    const [moves, setMoves] = useState(0);
+    const [best, setBest] = useState(() => { try { return +localStorage.getItem("st_pa_best") || 0; } catch (e) { return 0; } });
+    const won = cards.every((c) => c.done);
+    useEffect(() => { if (won && moves) { try { if (!best || moves < best) { localStorage.setItem("st_pa_best", moves); setBest(moves); } } catch (e) { } } }, [won]);
+    const tap = (i) => {
+        if (lock || cards[i].open || cards[i].done) return;
+        const n = cards.map((c, k) => (k === i ? Object.assign({}, c, { open: true }) : c));
+        setCards(n);
+        if (first === null) { setFirst(i); return; }
+        setMoves(moves + 1);
+        if (n[first].e === n[i].e) { setCards(n.map((c, k) => (k === i || k === first ? Object.assign({}, c, { done: true }) : c))); setFirst(null); }
+        else { setLock(true); setTimeout(() => { setCards((m) => m.map((c, k) => (k === i || k === first ? Object.assign({}, c, { open: false }) : c))); setFirst(null); setLock(false); }, 750); }
+    };
+    return React.createElement(GameShell, { title: "Paires", onClose: onClose },
+        React.createElement("div", { className: "stGameScore" }, React.createElement("div", null, React.createElement("small", null, "Coups"), React.createElement("b", null, moves)), React.createElement("div", { className: "r" }, React.createElement("small", null, "Meilleur"), React.createElement("b", null, best || "-"))),
+        React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 8, width: "min(92vw,46vh,380px)" } }, cards.map((c, i) => React.createElement("button", { key: c.id, onClick: () => tap(i), "aria-label": c.open || c.done ? c.e : "Carte cach\u00E9e", style: { aspectRatio: "1", borderRadius: 14, fontSize: 32, background: c.done ? "var(--card2)" : c.open ? "var(--card)" : "var(--accent)", border: "1px solid var(--line2)", opacity: c.done ? 0.55 : 1, transition: "background .15s" } }, c.open || c.done ? c.e : ""))),
+        React.createElement("div", { className: "text-xs", style: { color: "var(--muted)" } }, "Retrouve toutes les paires en un minimum de coups."),
+        won && React.createElement(OverBox, { title: "Bravo !", text: "Gagn\u00E9 en " + moves + " coups", onAgain: () => { setCards(paNew()); setFirst(null); setMoves(0); setLock(false); } }));
+}
+function SerpentGame({ onClose }) {
+    const cvRef = useRef(null), G = useRef(null), sw = useRef(null);
+    const [score, setScore] = useState(0);
+    const [best, setBest] = useState(() => { try { return +localStorage.getItem("st_sn_best") || 0; } catch (e) { return 0; } });
+    const [state, setState] = useState("ready");
+    const N = 16;
+    const reset = () => { G.current = { sn: [[8, 8], [7, 8], [6, 8]], dir: [1, 0], nd: [1, 0], food: [12, 8], score: 0 }; setScore(0); };
+    const food = (sn) => { for (let t = 0; t < 200; t++) { const f = [(Math.random() * N) | 0, (Math.random() * N) | 0]; if (!sn.some((q) => q[0] === f[0] && q[1] === f[1])) return f; } return [0, 0]; };
+    const draw = () => {
+        const cv = cvRef.current; if (!cv || !G.current) return;
+        const c = cv.getContext("2d"), z = cv.width / N, cs = getComputedStyle(cv);
+        c.clearRect(0, 0, cv.width, cv.height);
+        c.fillStyle = "#FF6B5D"; c.beginPath(); c.arc((G.current.food[0] + 0.5) * z, (G.current.food[1] + 0.5) * z, z * 0.36, 0, 7); c.fill();
+        c.fillStyle = cs.getPropertyValue("--accent").trim() || "#5EEAD4";
+        G.current.sn.forEach((q, i) => { c.globalAlpha = i === 0 ? 1 : 0.85; c.beginPath(); c.roundRect ? c.roundRect(q[0] * z + 1.5, q[1] * z + 1.5, z - 3, z - 3, 6) : c.rect(q[0] * z + 1.5, q[1] * z + 1.5, z - 3, z - 3); c.fill(); });
+        c.globalAlpha = 1;
+    };
+    const turn = (d) => { const g = G.current; if (!g) return; if (d[0] === -g.dir[0] && d[1] === -g.dir[1]) return; g.nd = d; if (state === "ready") setState("play"); };
+    useEffect(() => { reset(); draw(); }, []);
+    useEffect(() => {
+        if (state !== "play") return;
+        const iv = setInterval(() => {
+            const g = G.current; g.dir = g.nd;
+            const h = [g.sn[0][0] + g.dir[0], g.sn[0][1] + g.dir[1]];
+            if (h[0] < 0 || h[1] < 0 || h[0] >= N || h[1] >= N || g.sn.some((q) => q[0] === h[0] && q[1] === h[1])) { clearInterval(iv); setState("over"); try { if (g.score > (+localStorage.getItem("st_sn_best") || 0)) { localStorage.setItem("st_sn_best", g.score); setBest(g.score); } } catch (e) { } return; }
+            g.sn.unshift(h);
+            if (h[0] === g.food[0] && h[1] === g.food[1]) { g.score++; setScore(g.score); g.food = food(g.sn); } else g.sn.pop();
+            draw();
+        }, 130);
+        return () => clearInterval(iv);
+    }, [state]);
+    useEffect(() => { const k = (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); turn(d); } }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [state]);
+    const pad = (l, d) => React.createElement("button", { onClick: () => turn(d), "aria-label": l, className: "w-14 h-14 rounded-2xl text-xl font-bold", style: { background: "var(--card)", border: "1px solid var(--line2)" } }, { "Haut": "\u2191", "Bas": "\u2193", "Gauche": "\u2190", "Droite": "\u2192" }[l]);
+    return React.createElement(GameShell, { title: "Serpent", onClose: onClose },
+        React.createElement(ScoreRow, { score: score, best: best }),
+        React.createElement("canvas", { ref: cvRef, width: 320, height: 320, onPointerDown: (e) => { sw.current = { x: e.clientX, y: e.clientY }; }, onPointerUp: (e) => { const a = sw.current; sw.current = null; if (!a) return; const dx = e.clientX - a.x, dy = e.clientY - a.y; if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return; turn(Math.abs(dx) > Math.abs(dy) ? [dx > 0 ? 1 : -1, 0] : [0, dy > 0 ? 1 : -1]); }, style: { width: "min(92vw,46vh,380px)", aspectRatio: "1", borderRadius: 20, border: "1px solid var(--line2)", touchAction: "none", background: "var(--card)" } }),
+        state === "ready" && React.createElement("div", { className: "text-sm", style: { color: "var(--muted)" } }, "Glisse ou touche une fl\u00E8che pour commencer."),
+        state === "over" && React.createElement(OverBox, { title: "Perdu !", text: "Score : " + score, onAgain: () => { reset(); draw(); setState("ready"); } }),
+        React.createElement("div", { className: "flex flex-col items-center gap-2" }, pad("Haut", [0, -1]), React.createElement("div", { className: "flex gap-2" }, pad("Gauche", [-1, 0]), pad("Bas", [0, 1]), pad("Droite", [1, 0]))));
+}
+const TT_LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+function ttWin(b) { for (const l of TT_LINES) if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[0]] === b[l[2]]) return b[l[0]]; return b.every(Boolean) ? "d" : null; }
+function ttMini(b, turn) { const w = ttWin(b); if (w) return w === "O" ? 1 : w === "X" ? -1 : 0; let best = turn === "O" ? -2 : 2; for (let i = 0; i < 9; i++) if (!b[i]) { b[i] = turn; const v = ttMini(b, turn === "O" ? "X" : "O"); b[i] = null; best = turn === "O" ? Math.max(best, v) : Math.min(best, v); } return best; }
+function ttBot(b, lvl) {
+    const free = b.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0);
+    if (lvl === 0 || (lvl === 1 && Math.random() < 0.5)) return free[(Math.random() * free.length) | 0];
+    let bi = free[0], bv = -2;
+    free.forEach((i) => { b[i] = "O"; const v = ttMini(b, "X"); b[i] = null; if (v > bv) { bv = v; bi = i; } });
+    return bi;
+}
+function MorpionGame({ onClose }) {
+    const [b, setB] = useState(Array(9).fill(null));
+    const [lvl, setLvl] = useState(1);
+    const [tally, setTally] = useState(() => { try { return JSON.parse(localStorage.getItem("st_tt") || "{}"); } catch (e) { return {}; } });
+    const [busy, setBusy] = useState(false);
+    const w = ttWin(b);
+    const addT = (k) => { const n = Object.assign({ X: 0, O: 0, d: 0 }, tally); n[k]++; setTally(n); try { localStorage.setItem("st_tt", JSON.stringify(n)); } catch (e) { } };
+    const play = (i) => {
+        if (b[i] || w || busy) return;
+        const n = b.slice(); n[i] = "X"; setB(n);
+        const r = ttWin(n);
+        if (r) { addT(r); return; }
+        setBusy(true);
+        setTimeout(() => { const m = n.slice(); m[ttBot(m, lvl)] = "O"; setB(m); setBusy(false); const r2 = ttWin(m); if (r2) addT(r2); }, 380);
+    };
+    const t = Object.assign({ X: 0, O: 0, d: 0 }, tally);
+    return React.createElement(GameShell, { title: "Morpion", onClose: onClose },
+        React.createElement("div", { className: "flex gap-2" }, ["Facile", "Normal", "Imbattable"].map((l, i) => React.createElement("button", { key: l, onClick: () => { setLvl(i); setB(Array(9).fill(null)); }, className: "px-3 py-1.5 rounded-full text-xs font-semibold", style: lvl === i ? { background: "var(--accent)", color: "var(--on-accent)" } : { background: "var(--card)", border: "1px solid var(--line)" } }, l))),
+        React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 8, width: "min(80vw,40vh,300px)" } }, b.map((v, i) => React.createElement("button", { key: i, onClick: () => play(i), "aria-label": "Case " + (i + 1), style: { aspectRatio: "1", borderRadius: 16, background: "var(--card)", border: "1px solid var(--line2)", fontSize: 40, fontWeight: 800, color: v === "X" ? "var(--accent-text)" : "#FF7A59" } }, v === "X" ? "\u2715" : v === "O" ? "\u25EF" : ""))),
+        React.createElement("div", { className: "text-sm", style: { color: "var(--muted)" } }, "Toi " + t.X + " \u00B7 Nuls " + t.d + " \u00B7 Ordi " + t.O),
+        w && React.createElement(OverBox, { title: w === "X" ? "Tu as gagn\u00E9 !" : w === "O" ? "L'ordi a gagn\u00E9" : "\u00C9galit\u00E9", onAgain: () => setB(Array(9).fill(null)) }));
+}
+const GAME_LIST = [
+    { id: "blocks", name: "Pose-Blocs", sub: "Pose les blocs, compl\u00E8te les lignes", emoji: "\uD83E\uDDF1", a: "#38BDF8", z: "#6366F1", key: "st_bb_best", C: BlockBlastScreen },
+    { id: "fusion", name: "Fusion", sub: "Fusionne les tuiles identiques", emoji: "\uD83D\uDD37", a: "#FB923C", z: "#F43F5E", key: "st_fu_best", C: FusionGame },
+    { id: "pairs", name: "Paires", sub: "Retrouve les cartes identiques", emoji: "\uD83C\uDCCF", a: "#4ADE80", z: "#14B8A6", key: "st_pa_best", low: true, C: PairesGame },
+    { id: "snake", name: "Serpent", sub: "Mange sans te mordre la queue", emoji: "\uD83D\uDC0D", a: "#A3E635", z: "#16A34A", key: "st_sn_best", C: SerpentGame },
+    { id: "tic", name: "Morpion", sub: "Aligne 3 symboles face \u00E0 l'ordi", emoji: "\u2B55", a: "#C084FC", z: "#EC4899", key: null, C: MorpionGame },
+];
 function GamesTab() {
     const [game, setGame] = useState(null);
-    const [best, setBest] = useState(0);
-    useEffect(() => { try { setBest(+localStorage.getItem("st_bb_best") || 0); } catch (e) { } }, [game]);
-    if (game === "bb")
-        return React.createElement(BlockBlastScreen, { onClose: () => setGame(null) });
-    const demo = [[0, 1, 1, 0, 0, 0], [0, 0, 1, 2, 2, 0], [3, 3, 0, 2, 0, 0], [0, 3, 0, 0, 4, 4], [5, 5, 5, 0, 4, 0], [0, 0, 5, 0, 0, 0]];
+    const [, bump] = useState(0);
+    useEffect(() => { bump((n) => n + 1); }, [game]);
+    const cur = GAME_LIST.filter((g) => g.id === game)[0];
+    if (cur)
+        return React.createElement(cur.C, { onClose: () => setGame(null) });
+    const rec = (g) => { try { const v = g.key ? +localStorage.getItem(g.key) || 0 : 0; return v ? (g.low ? "Meilleur : " + v + " coups" : "Record : " + v) : g.sub; } catch (e) { return g.sub; } };
     return React.createElement("div", { className: "h-full overflow-y-auto stScroll" },
         React.createElement(TabHeader, { title: "Jeux", subtitle: "Une pause entre deux messages" }),
-        React.createElement("div", { className: "px-4 pb-8" },
-            React.createElement("button", { onClick: () => setGame("bb"), className: "stGameCard w-full text-left", "aria-label": "Jouer \u00E0 Block Blast" },
-                React.createElement("div", { className: "stGameArt" }, demo.flat().map((v, i) => React.createElement("i", { key: i, className: "cell " + (v ? "on" : ""), style: { "--c": BB_COLORS[(v - 1 + 6) % 6] } }))),
-                React.createElement("div", { className: "flex items-center justify-between gap-3 mt-3" },
-                    React.createElement("div", null, React.createElement("div", { className: "font-bold text-base" }, "Block Blast"), React.createElement("div", { className: "text-xs", style: { color: "var(--muted)" } }, "Pose les blocs, compl\u00E8te des lignes" + (best ? " \u00B7 Record " + best : ""))),
-                    React.createElement("span", { className: "stGameGo" }, "Jouer")))));
+        React.createElement("div", { className: "grid grid-cols-2 gap-3 px-4 pb-8" }, GAME_LIST.map((g) => React.createElement("button", { key: g.id, onClick: () => setGame(g.id), className: "stGameCard text-left", "aria-label": "Jouer \u00E0 " + g.name },
+            React.createElement("div", { className: "stGameArt2", style: { background: "linear-gradient(135deg," + g.a + "," + g.z + ")" } }, g.emoji),
+            React.createElement("div", { className: "font-bold text-sm mt-2.5" }, g.name),
+            React.createElement("div", { className: "text-[11px] mt-0.5", style: { color: "var(--muted)" } }, rec(g))))));
 }
 function BottomNav({ tab, setTab, dot, pdot }) {
     const items = [["msgs", "Messages"], ["stories", "Stories"], ["flux", "Flux"], ["games", "Jeux"], ["discover", "Découvrir"], ["profile", "Profil"]];
@@ -4719,7 +5197,7 @@ function ProfileTab({ me, onProfileUpdate, onSettings, onEditCode, flash }) {
         flash(ok ? "Message d'invitation copié ✓" : "Copie impossible");
     });
     const lab = "text-sm font-semibold mb-1.5 mt-4";
-    const fld = { background: "var(--bg)", color: "var(--fg)", border: "1px solid var(--line)" };
+    const fld = { background: "var(--card2)", color: "var(--fg)", border: "1px solid transparent" };
     return RE("div", { className: "flex-1 min-h-0 overflow-y-auto px-5 pt-6 pb-6 stProfile" },
         RE(ProfileStudio, { me: me }),
         RE("div", { className: "rounded-3xl p-5", style: { background: "var(--card)", border: "1px solid var(--line)" } },
@@ -4781,7 +5259,7 @@ function LegalScreen({ tab, onClose }) {
     useBack(true, onClose);
     const [t, setT] = useState(tab || "cgu");
     const doc = t === "cgu" ? LEGAL_CGU : LEGAL_PRIV;
-    return React.createElement("div", { className: "fixed inset-0 z-[95] flex flex-col", style: { background: "var(--bg)", color: "var(--fg)" } },
+    return React.createElement("div", { className: "fixed inset-0 z-[95] flex flex-col stSafeTop", style: { background: "var(--bg)", color: "var(--fg)" } },
         React.createElement("div", { className: "flex items-center justify-between p-4" }, React.createElement("div", { className: "font-semibold text-lg" }, t === "cgu" ? "Conditions d'utilisation" : "Politique de confidentialit\u00E9"), React.createElement("button", { onClick: onClose, className: "text-xl", "aria-label": "Fermer" }, "\u2715")),
         React.createElement("div", { className: "flex gap-2 px-4 pb-2" }, [["cgu", "Conditions"], ["priv", "Confidentialit\u00E9"]].map((x) => React.createElement("button", { key: x[0], onClick: () => setT(x[0]), className: "rounded-full px-4 py-1.5 text-xs font-semibold", style: t === x[0] ? { background: "var(--accent)", color: "var(--on-accent)" } : { background: "var(--card)", border: "1px solid var(--line)" } }, x[1]))),
         React.createElement("div", { className: "flex-1 overflow-y-auto px-5 pb-10", style: { maxWidth: 720, width: "100%", margin: "0 auto" } }, doc.map((d) => React.createElement("div", { key: d[0], className: "mb-4" }, React.createElement("div", { className: "font-semibold text-sm mb-1" }, d[0]), React.createElement("div", { className: "text-sm", style: { color: "var(--muted)", lineHeight: 1.55 } }, d[1])))));
@@ -5077,6 +5555,7 @@ function Home(props) {
     const prefs = props.prefs;
     const [tab, setTab] = useState(() => { try { return sessionStorage.getItem("st_resume") === "compose" ? "stories" : "msgs"; } catch (e) { return "msgs"; } });
     useBack(tab !== "msgs", () => setTab("msgs"));
+    useEffect(() => { try { document.documentElement.setAttribute("data-sttab", tab); } catch (e) { } return () => { try { document.documentElement.removeAttribute("data-sttab"); } catch (e) { } }; }, [tab]);
     const [feedRaw, setFeed] = useState(null);
     const [viewer, setViewer] = useState(null);
     const [composer, setComposer] = useState(() => { try { return sessionStorage.getItem("st_resume") === "compose"; } catch (e) { return false; } });
@@ -5488,6 +5967,175 @@ function albumGrid(urls, open) {
     return React.createElement("div", { className: "stAlbum", style: { gridTemplateColumns: n === 1 ? "1fr" : "1fr 1fr" } }, urls.slice(0, n).map((u, i) => React.createElement("button", { key: i, onClick: (e) => { e.stopPropagation(); open(u); } },
         React.createElement("img", { src: u, alt: "photo" }),
         i === n - 1 && urls.length > n ? React.createElement("span", { style: { position: "absolute", inset: 0, background: "rgba(0,0,0,.5)", color: "#fff", fontWeight: 700, fontSize: 22, display: "flex", alignItems: "center", justifyContent: "center" } }, "+" + (urls.length - n)) : null)));
+}
+/* ===== v6 : emojis, stickers et cr\u00E9ation de stickers ===== */
+const EMOJI_CATS = [["\ud83d\ude00", "Visages", ["\ud83d\ude00", "\ud83d\ude01", "\ud83d\ude02", "\ud83d\ude03", "\ud83d\ude04", "\ud83d\ude05", "\ud83d\ude06", "\ud83d\ude07", "\ud83d\ude08", "\ud83d\ude09", "\ud83d\ude0a", "\ud83d\ude0b", "\ud83d\ude0c", "\ud83d\ude0d", "\ud83d\ude0e", "\ud83d\ude0f", "\ud83d\ude10", "\ud83d\ude11", "\ud83d\ude12", "\ud83d\ude13", "\ud83d\ude14", "\ud83d\ude15", "\ud83d\ude16", "\ud83d\ude17", "\ud83d\ude18", "\ud83d\ude19", "\ud83d\ude1a", "\ud83d\ude1b", "\ud83d\ude1c", "\ud83d\ude1d", "\ud83d\ude1e", "\ud83d\ude1f", "\ud83d\ude20", "\ud83d\ude21", "\ud83d\ude22", "\ud83d\ude23", "\ud83d\ude24", "\ud83d\ude25", "\ud83d\ude26", "\ud83d\ude27", "\ud83d\ude28", "\ud83d\ude29", "\ud83d\ude2a", "\ud83d\ude2b", "\ud83d\ude2c", "\ud83d\ude2d", "\ud83d\ude2e", "\ud83d\ude2f", "\ud83d\ude30", "\ud83d\ude31", "\ud83d\ude32", "\ud83d\ude33", "\ud83d\ude34", "\ud83d\ude35", "\ud83d\ude36", "\ud83d\ude37", "\ud83d\ude38", "\ud83d\ude39", "\ud83d\ude3a", "\ud83d\ude3b", "\ud83d\ude3c", "\ud83d\ude3d", "\ud83d\ude3e", "\ud83d\ude3f", "\ud83d\ude40", "\ud83d\ude41", "\ud83d\ude42", "\ud83d\ude43", "\ud83d\ude44", "\ud83d\ude45", "\ud83d\ude46", "\ud83d\ude47", "\ud83d\ude48", "\ud83d\ude49", "\ud83d\ude4a", "\ud83d\ude4b", "\ud83d\ude4c", "\ud83d\ude4d", "\ud83d\ude4e", "\ud83d\ude4f", "\ud83e\udd10", "\ud83e\udd11", "\ud83e\udd12", "\ud83e\udd13", "\ud83e\udd14", "\ud83e\udd15", "\ud83e\udd16", "\ud83e\udd17", "\ud83e\udd18", "\ud83e\udd19", "\ud83e\udd1a", "\ud83e\udd1b", "\ud83e\udd1c", "\ud83e\udd1d", "\ud83e\udd1e", "\ud83e\udd1f", "\ud83e\udd20", "\ud83e\udd21", "\ud83e\udd22", "\ud83e\udd23", "\ud83e\udd24", "\ud83e\udd25", "\ud83e\udd26", "\ud83e\udd27", "\ud83e\udd28", "\ud83e\udd29", "\ud83e\udd2a", "\ud83e\udd2b", "\ud83e\udd2c", "\ud83e\udd2d", "\ud83e\udd2e", "\ud83e\udd2f", "\ud83e\udd70", "\ud83e\udd71", "\ud83e\udd72", "\ud83e\udd73", "\ud83e\udd74", "\ud83e\udd75", "\ud83e\udd76", "\ud83e\udd7a", "\ud83e\udd71", "\ud83e\uddd0", "\ud83e\udd73", "\ud83e\udd74", "\ud83e\udd75"]], ["\ud83d\udc4b", "Gestes", ["\ud83d\udc46", "\ud83d\udc47", "\ud83d\udc48", "\ud83d\udc49", "\ud83d\udc4a", "\ud83d\udc4b", "\ud83d\udc4c", "\ud83d\udc4d", "\ud83d\udc4e", "\ud83d\udc4f", "\ud83d\udc50", "\ud83d\ude4c", "\ud83d\ude4f", "\ud83d\udcaa", "\ud83e\udd18", "\ud83e\udd19", "\ud83e\udd1a", "\ud83e\udd1b", "\ud83e\udd1c", "\ud83e\udd1d", "\ud83e\udd1e", "\ud83e\udd1f", "\ud83e\udd32", "\u270a\ufe0f", "\u270b\ufe0f", "\u270c\ufe0f", "\u270d\ufe0f", "\ud83d\udc40", "\ud83d\udc41", "\ud83d\udc42", "\ud83d\udc43", "\ud83d\udc44", "\ud83d\udc45", "\ud83e\uddd1", "\ud83e\uddd2", "\ud83e\uddd3", "\ud83e\uddd4", "\ud83e\uddd5", "\ud83e\uddd6", "\ud83e\uddd7", "\ud83e\uddd8", "\ud83e\uddd9", "\ud83e\uddda", "\ud83e\udddb", "\ud83e\udddc", "\ud83e\udddd"]], ["\ud83d\udc36", "Animaux", ["\ud83d\udc00", "\ud83d\udc01", "\ud83d\udc02", "\ud83d\udc03", "\ud83d\udc04", "\ud83d\udc05", "\ud83d\udc06", "\ud83d\udc07", "\ud83d\udc08", "\ud83d\udc09", "\ud83d\udc0a", "\ud83d\udc0b", "\ud83d\udc0c", "\ud83d\udc0d", "\ud83d\udc0e", "\ud83d\udc0f", "\ud83d\udc10", "\ud83d\udc11", "\ud83d\udc12", "\ud83d\udc13", "\ud83d\udc14", "\ud83d\udc15", "\ud83d\udc16", "\ud83d\udc17", "\ud83d\udc18", "\ud83d\udc19", "\ud83d\udc1a", "\ud83d\udc1b", "\ud83d\udc1c", "\ud83d\udc1d", "\ud83d\udc1e", "\ud83d\udc1f", "\ud83d\udc20", "\ud83d\udc21", "\ud83d\udc22", "\ud83d\udc23", "\ud83d\udc24", "\ud83d\udc25", "\ud83d\udc26", "\ud83d\udc27", "\ud83d\udc28", "\ud83d\udc29", "\ud83d\udc2a", "\ud83d\udc2b", "\ud83d\udc2c", "\ud83d\udc2d", "\ud83d\udc2e", "\ud83d\udc2f", "\ud83d\udc30", "\ud83d\udc31", "\ud83d\udc32", "\ud83d\udc33", "\ud83d\udc34", "\ud83d\udc35", "\ud83d\udc36", "\ud83d\udc37", "\ud83d\udc38", "\ud83d\udc39", "\ud83d\udc3a", "\ud83d\udc3b", "\ud83d\udc3c", "\ud83d\udc3d", "\ud83d\udc3e", "\ud83e\udd80", "\ud83e\udd81", "\ud83e\udd82", "\ud83e\udd83", "\ud83e\udd84", "\ud83e\udd85", "\ud83e\udd86", "\ud83e\udd87", "\ud83e\udd88", "\ud83e\udd89", "\ud83e\udd8a", "\ud83e\udd8b", "\ud83e\udd8c", "\ud83e\udd8d", "\ud83e\udd8e", "\ud83e\udd8f", "\ud83e\udd90", "\ud83e\udd91", "\ud83e\udd92", "\ud83e\udd93", "\ud83e\udd94", "\ud83e\udd95", "\ud83e\udd96", "\ud83e\udd97", "\ud83e\udd98", "\ud83e\udd99", "\ud83e\udd9a", "\ud83e\udd9b", "\ud83e\udd9c", "\ud83e\udd9d", "\ud83e\udd9e", "\ud83e\udd9f", "\ud83e\udda0", "\ud83e\udda1", "\ud83e\udda2", "\ud83c\udf31", "\ud83c\udf32", "\ud83c\udf33", "\ud83c\udf34", "\ud83c\udf35", "\ud83c\udf36", "\ud83c\udf37", "\ud83c\udf38", "\ud83c\udf39", "\ud83c\udf3a", "\ud83c\udf3b", "\ud83c\udf3c", "\ud83c\udf3d", "\ud83c\udf3e", "\ud83c\udf3f", "\ud83c\udf40", "\ud83c\udf41", "\ud83c\udf42", "\ud83c\udf43", "\ud83c\udf44"]], ["\ud83c\udf54", "Nourriture", ["\ud83c\udf45", "\ud83c\udf46", "\ud83c\udf47", "\ud83c\udf48", "\ud83c\udf49", "\ud83c\udf4a", "\ud83c\udf4b", "\ud83c\udf4c", "\ud83c\udf4d", "\ud83c\udf4e", "\ud83c\udf4f", "\ud83c\udf50", "\ud83c\udf51", "\ud83c\udf52", "\ud83c\udf53", "\ud83c\udf54", "\ud83c\udf55", "\ud83c\udf56", "\ud83c\udf57", "\ud83c\udf58", "\ud83c\udf59", "\ud83c\udf5a", "\ud83c\udf5b", "\ud83c\udf5c", "\ud83c\udf5d", "\ud83c\udf5e", "\ud83c\udf5f", "\ud83c\udf60", "\ud83c\udf61", "\ud83c\udf62", "\ud83c\udf63", "\ud83c\udf64", "\ud83c\udf65", "\ud83c\udf66", "\ud83c\udf67", "\ud83c\udf68", "\ud83c\udf69", "\ud83c\udf6a", "\ud83c\udf6b", "\ud83c\udf6c", "\ud83c\udf6d", "\ud83c\udf6e", "\ud83c\udf6f", "\ud83c\udf70", "\ud83c\udf71", "\ud83c\udf72", "\ud83c\udf73", "\ud83c\udf74", "\ud83c\udf75", "\ud83c\udf76", "\ud83c\udf77", "\ud83c\udf78", "\ud83c\udf79", "\ud83c\udf7a", "\ud83c\udf7b", "\ud83c\udf7c", "\ud83c\udf7d", "\ud83c\udf7e", "\ud83c\udf7f", "\ud83c\udf2d", "\ud83c\udf2e", "\ud83c\udf2f", "\ud83e\udd50", "\ud83e\udd51", "\ud83e\udd52", "\ud83e\udd53", "\ud83e\udd54", "\ud83e\udd55", "\ud83e\udd56", "\ud83e\udd57", "\ud83e\udd58", "\ud83e\udd59", "\ud83e\udd5a", "\ud83e\udd5b", "\ud83e\udd5c", "\ud83e\udd5d", "\ud83e\udd5e", "\ud83e\udd5f", "\ud83e\udd60", "\ud83e\udd61", "\ud83e\udd62", "\ud83e\udd63", "\ud83e\udd64", "\ud83e\udd65", "\ud83e\udd66", "\ud83e\udd67", "\ud83e\udd68", "\ud83e\udd69", "\ud83e\udd6a", "\ud83e\udd6b", "\ud83e\uddc0"]], ["\u26bd", "Activit\u00e9s", ["\ud83c\udf83", "\ud83c\udf84", "\ud83c\udf85", "\ud83c\udf86", "\ud83c\udf87", "\ud83c\udf88", "\ud83c\udf89", "\ud83c\udf8a", "\ud83c\udf8b", "\ud83c\udf8c", "\ud83c\udf8d", "\ud83c\udf8e", "\ud83c\udf8f", "\ud83c\udf90", "\ud83c\udf91", "\ud83c\udf92", "\ud83c\udf93", "\ud83c\udfa0", "\ud83c\udfa1", "\ud83c\udfa2", "\ud83c\udfa3", "\ud83c\udfa4", "\ud83c\udfa5", "\ud83c\udfa6", "\ud83c\udfa7", "\ud83c\udfa8", "\ud83c\udfa9", "\ud83c\udfaa", "\ud83c\udfab", "\ud83c\udfac", "\ud83c\udfad", "\ud83c\udfae", "\ud83c\udfaf", "\ud83c\udfb0", "\ud83c\udfb1", "\ud83c\udfb2", "\ud83c\udfb3", "\ud83c\udfb4", "\ud83c\udfb5", "\ud83c\udfb6", "\ud83c\udfb7", "\ud83c\udfb8", "\ud83c\udfb9", "\ud83c\udfba", "\ud83c\udfbb", "\ud83c\udfbc", "\ud83c\udfbd", "\ud83c\udfbe", "\ud83c\udfbf", "\ud83c\udfc0", "\ud83c\udfc1", "\ud83c\udfc2", "\ud83c\udfc3", "\ud83c\udfc4", "\ud83c\udfc5", "\ud83c\udfc6", "\ud83c\udfc7", "\ud83c\udfc8", "\ud83c\udfc9", "\ud83c\udfca", "\u26bd\ufe0f", "\u26be\ufe0f", "\ud83e\udd4a", "\ud83e\udd4b", "\ud83e\udd4c", "\ud83e\udd4d", "\ud83e\udd4e", "\ud83e\udd4f", "\ud83c\udfae", "\ud83c\udfb2"]], ["\ud83d\ude97", "Voyage", ["\ud83d\ude80", "\ud83d\ude81", "\ud83d\ude82", "\ud83d\ude83", "\ud83d\ude84", "\ud83d\ude85", "\ud83d\ude86", "\ud83d\ude87", "\ud83d\ude88", "\ud83d\ude89", "\ud83d\ude8a", "\ud83d\ude8b", "\ud83d\ude8c", "\ud83d\ude8d", "\ud83d\ude8e", "\ud83d\ude8f", "\ud83d\ude90", "\ud83d\ude91", "\ud83d\ude92", "\ud83d\ude93", "\ud83d\ude94", "\ud83d\ude95", "\ud83d\ude96", "\ud83d\ude97", "\ud83d\ude98", "\ud83d\ude99", "\ud83d\ude9a", "\ud83d\ude9b", "\ud83d\ude9c", "\ud83d\ude9d", "\ud83d\ude9e", "\ud83d\ude9f", "\ud83d\udea0", "\ud83d\udea1", "\ud83d\udea2", "\ud83d\udea3", "\ud83d\udea4", "\ud83d\udeb2", "\ud83d\udef4", "\ud83d\udef5", "\u2708\ufe0f", "\ud83c\udf0d", "\ud83c\udf0e", "\ud83c\udf0f", "\ud83c\udf10", "\ud83c\udf11", "\ud83c\udf12", "\ud83c\udf13", "\ud83c\udf14", "\ud83c\udf15", "\ud83c\udf16", "\ud83c\udf17", "\ud83c\udf18", "\ud83c\udf19", "\ud83c\udf1a", "\ud83c\udf1b", "\ud83c\udf1c", "\ud83c\udf1d", "\ud83c\udf1e", "\ud83c\udf1f", "\ud83c\udf20", "\ud83c\udf08", "\ud83c\udf19", "\u2600\ufe0f", "\u2601\ufe0f", "\u26a1\ufe0f", "\u2744\ufe0f", "\ud83c\udf0a"]], ["\ud83d\udca1", "Objets", ["\ud83d\udca1", "\ud83d\udcb0", "\ud83d\udcb1", "\ud83d\udcb2", "\ud83d\udcb3", "\ud83d\udcbb", "\ud83d\udcbc", "\ud83d\udcbd", "\ud83d\udcbe", "\ud83d\udcbf", "\ud83d\udcc0", "\ud83d\udcc1", "\ud83d\udcc2", "\ud83d\udcc3", "\ud83d\udcc4", "\ud83d\udcc5", "\ud83d\udcc6", "\ud83d\udcc7", "\ud83d\udcc8", "\ud83d\udcc9", "\ud83d\udcca", "\ud83d\udccb", "\ud83d\udccc", "\ud83d\udccd", "\ud83d\udcce", "\ud83d\udccf", "\ud83d\udcd0", "\ud83d\udcd1", "\ud83d\udcd2", "\ud83d\udcd3", "\ud83d\udcd4", "\ud83d\udcd5", "\ud83d\udcd6", "\ud83d\udcda", "\ud83d\udcdb", "\ud83d\udcdc", "\ud83d\udcdd", "\ud83d\udcde", "\ud83d\udcdf", "\ud83d\udce0", "\ud83d\udce1", "\ud83d\udce2", "\ud83d\udce3", "\ud83d\udce4", "\ud83d\udce5", "\ud83d\udce6", "\ud83d\udce7", "\ud83d\udce8", "\ud83d\udce9", "\ud83d\udcea", "\ud83d\udceb", "\ud83d\udcec", "\ud83d\udced", "\ud83d\udcee", "\ud83d\udcef", "\ud83d\udcf0", "\ud83d\udcf1", "\ud83d\udcf2", "\ud83d\udcf3", "\ud83d\udcf4", "\ud83d\udcf5", "\ud83d\udcf6", "\ud83d\udcf7", "\ud83d\udd0a", "\ud83d\udd0b", "\ud83d\udd0c", "\ud83d\udd0d", "\ud83d\udd0e", "\ud83d\udd0f", "\ud83d\udd10", "\ud83d\udd11", "\ud83d\udd12", "\ud83d\udd13", "\ud83d\udd14", "\ud83d\udd15", "\ud83d\udd16", "\ud83d\udd17", "\ud83d\udd18", "\ud83d\udd19", "\ud83d\udd1a", "\ud83d\udd1b", "\ud83d\udd1c", "\ud83d\udd1d", "\ud83d\udd1e", "\ud83d\udd1f", "\ud83d\udd20", "\ud83d\udd21", "\ud83d\udd22", "\ud83d\udd23", "\ud83d\udd24", "\ud83d\udd25", "\ud83d\udd26", "\ud83d\udd27", "\ud83d\udd28", "\ud83d\udd29", "\ud83d\udd2a", "\ud83d\udd2b", "\ud83d\udd2c", "\ud83d\udd2d", "\ud83d\udd2e", "\ud83c\udf81", "\ud83c\udfa4", "\ud83c\udfa7"]], ["\u2764\ufe0f", "Symboles", ["\ud83d\udc93", "\ud83d\udc94", "\ud83d\udc95", "\ud83d\udc96", "\ud83d\udc97", "\ud83d\udc98", "\ud83d\udc99", "\ud83d\udc9a", "\ud83d\udc9b", "\ud83d\udc9c", "\ud83d\udc9d", "\ud83d\udc9e", "\ud83d\udc9f", "\u2764\ufe0f", "\ud83d\udda4", "\ud83e\udd0d", "\ud83e\udd0e", "\ud83d\udcaf", "\u2728\ufe0f", "\ud83d\udca5", "\ud83d\udca6", "\ud83d\udca7", "\ud83d\udca8", "\ud83d\udca9", "\ud83d\udcaa", "\ud83d\udcab", "\u2705\ufe0f", "\u274c\ufe0f", "\u2753\ufe0f", "\u2757\ufe0f", "\ud83d\udd25", "\ud83c\udf1f", "\u2b50\ufe0f", "\ud83c\udf89", "\ud83c\udf8a"]]];
+[["clap", "\uD83D\uDC4F", "Bravo", "stkBounce"], ["thumb", "\uD83D\uDC4D", "Top", "stkPop"], ["lol", "\uD83E\uDD23", "MDR", "stkShake"], ["cry", "\uD83D\uDE2D", "Snif", "stkShake"], ["love", "\uD83D\uDE0D", "Amour", "stkBeat"], ["kiss", "\uD83D\uDE18", "Bisou", "stkPop"], ["cool", "\uD83D\uDE0E", "Cool", "stkBounce"], ["think", "\uD83E\uDD14", "Hmm", "stkWave"], ["sleep", "\uD83D\uDE34", "Dodo", "stkBeat"], ["angry", "\uD83D\uDE21", "Grr", "stkShake"], ["scared", "\uD83D\uDE31", "Peur", "stkShake"], ["hug", "\uD83E\uDD17", "C\u00E2lin", "stkBeat"], ["muscle", "\uD83D\uDCAA", "Force", "stkPop"], ["rocket", "\uD83D\uDE80", "Go !", "stkBounce"], ["trophy", "\uD83C\uDFC6", "Champion", "stkPop"], ["pizza", "\uD83C\uDF55", "Miam", "stkBounce"], ["coffee", "\u2615", "Caf\u00E9", "stkWave"], ["cake", "\uD83C\uDF82", "Anniv.", "stkBounce"], ["gift", "\uD83C\uDF81", "Cadeau", "stkShake"], ["rain", "\uD83C\uDF27\uFE0F", "Pluie", "stkWave"], ["sun", "\u2600\uFE0F", "Soleil", "stkSpin"], ["moon", "\uD83C\uDF19", "Bonne nuit", "stkBeat"], ["ghost", "\uD83D\uDC7B", "Boo", "stkWave"], ["skull", "\uD83D\uDC80", "Mort de rire", "stkShake"], ["poop", "\uD83D\uDCA9", "Oups", "stkBounce"], ["alien", "\uD83D\uDC7D", "Alien", "stkWave"], ["robot", "\uD83E\uDD16", "Robot", "stkShake"], ["unicorn", "\uD83E\uDD84", "Licorne", "stkPop"], ["cat", "\uD83D\uDC31", "Chat", "stkBounce"], ["dog", "\uD83D\uDC36", "Chien", "stkWave"], ["hundred", "\uD83D\uDCAF", "Cent", "stkPop"], ["okhand", "\uD83D\uDC4C", "Parfait", "stkPop"], ["pray", "\uD83D\uDE4F", "Merci", "stkBeat"], ["eyes", "\uD83D\uDC40", "Je regarde", "stkWave"], ["money", "\uD83E\uDD11", "Riche", "stkBounce"], ["bye", "\uD83D\uDC4B", "Salut", "stkWave"], ["pizza2", "\uD83C\uDF54", "Burger", "stkBounce"], ["music", "\uD83C\uDFB6", "Musique", "stkWave"], ["star", "\u2B50", "\u00C9toile", "stkSpin"], ["rainbow", "\uD83C\uDF08", "Arc-en-ciel", "stkPop"]].forEach((d) => { if (!STICKERS.some((x) => x.id === d[0])) STICKERS.push({ id: d[0], emoji: d[1], label: d[2], anim: d[3] + " 1s ease-in-out infinite" }); });
+function stickerBlob(c) { const u = c.toDataURL("image/webp", 0.85); return u.indexOf("data:image/webp") === 0 ? u : c.toDataURL("image/png"); }
+function StickerMaker({ onClose, onDone }) {
+    useBack(true, onClose);
+    const cvRef = useRef(null), dragRef = useRef(null);
+    const [img, setImg] = useState(null);
+    const [mode, setMode] = useState("round");
+    const [zoom, setZoom] = useState(1);
+    const [off, setOff] = useState({ x: 0, y: 0 });
+    const [path, setPath] = useState([]);
+    const [drawing, setDrawing] = useState(false);
+    const [tol, setTol] = useState(40);
+    const [border, setBorder] = useState(true);
+    const [text, setText] = useState("");
+    const [err, setErr] = useState("");
+    const S = 300;
+    const draw = (final) => {
+        const cv = cvRef.current;
+        if (!cv || !img) return;
+        const L = document.createElement("canvas");
+        L.width = L.height = S;
+        const lx = L.getContext("2d");
+        const cover = mode === "round" || mode === "square";
+        const sc = (cover ? Math.max(S / img.width, S / img.height) : Math.min(S / img.width, S / img.height)) * zoom;
+        const w = img.width * sc, h = img.height * sc;
+        const ix = (S - w) / 2 + off.x, iy = (S - h) / 2 + off.y;
+        lx.drawImage(img, ix, iy, w, h);
+        const R = document.createElement("canvas");
+        R.width = R.height = S;
+        const rx = R.getContext("2d");
+        if (mode === "round") { rx.beginPath(); rx.arc(S / 2, S / 2, S / 2 - 14, 0, Math.PI * 2); rx.clip(); rx.drawImage(L, 0, 0); }
+        else if (mode === "square") { const m = 14, r = 40; rx.beginPath(); rx.moveTo(m + r, m); rx.arcTo(S - m, m, S - m, S - m, r); rx.arcTo(S - m, S - m, m, S - m, r); rx.arcTo(m, S - m, m, m, r); rx.arcTo(m, m, S - m, m, r); rx.closePath(); rx.clip(); rx.drawImage(L, 0, 0); }
+        else if (mode === "lasso") {
+            if (path.length > 2) { rx.beginPath(); path.forEach((q, i) => (i ? rx.lineTo(q.x, q.y) : rx.moveTo(q.x, q.y))); rx.closePath(); rx.clip(); rx.drawImage(L, 0, 0); }
+            else { rx.globalAlpha = 0.5; rx.drawImage(L, 0, 0); }
+        }
+        else {
+            const id = lx.getImageData(0, 0, S, S), d = id.data;
+            const cl = (v) => Math.max(0, Math.min(S - 1, Math.round(v)));
+            const pts = [[ix + 3, iy + 3], [ix + w - 3, iy + 3], [ix + 3, iy + h - 3], [ix + w - 3, iy + h - 3]].map((q) => [cl(q[0]), cl(q[1])]);
+            let rr = 0, gg = 0, bb = 0;
+            pts.forEach((q) => { const i = (q[1] * S + q[0]) * 4; rr += d[i]; gg += d[i + 1]; bb += d[i + 2]; });
+            rr /= 4; gg /= 4; bb /= 4;
+            const seen = new Uint8Array(S * S), qu = [];
+            const lim = tol * 2.5;
+            const ok = (i) => d[i * 4 + 3] < 10 || Math.sqrt((d[i * 4] - rr) * (d[i * 4] - rr) + (d[i * 4 + 1] - gg) * (d[i * 4 + 1] - gg) + (d[i * 4 + 2] - bb) * (d[i * 4 + 2] - bb)) < lim;
+            for (let k = 0; k < S; k++) { qu.push(k, (S - 1) * S + k, k * S, k * S + S - 1); }
+            while (qu.length) {
+                const i = qu.pop();
+                if (seen[i] || !ok(i)) continue;
+                seen[i] = 1;
+                const x0 = i % S, y0 = (i / S) | 0;
+                if (x0 > 0) qu.push(i - 1);
+                if (x0 < S - 1) qu.push(i + 1);
+                if (y0 > 0) qu.push(i - S);
+                if (y0 < S - 1) qu.push(i + S);
+            }
+            for (let i = 0; i < S * S; i++) if (seen[i]) d[i * 4 + 3] = 0;
+            rx.putImageData(id, 0, 0);
+        }
+        const F = document.createElement("canvas");
+        F.width = F.height = S;
+        const fx = F.getContext("2d");
+        if (border) {
+            const T = document.createElement("canvas");
+            T.width = T.height = S;
+            const tx = T.getContext("2d");
+            tx.drawImage(R, 0, 0);
+            tx.globalCompositeOperation = "source-in";
+            tx.fillStyle = "#fff";
+            tx.fillRect(0, 0, S, S);
+            fx.shadowColor = "rgba(0,0,0,.28)";
+            fx.shadowBlur = 6;
+            for (let a = 0; a < 16; a++) fx.drawImage(T, Math.cos(a * Math.PI / 8) * 5, Math.sin(a * Math.PI / 8) * 5);
+            fx.shadowBlur = 0;
+        }
+        fx.drawImage(R, 0, 0);
+        if (text.trim()) {
+            fx.font = "800 34px Inter, system-ui, sans-serif";
+            fx.textAlign = "center";
+            fx.lineJoin = "round";
+            fx.lineWidth = 9;
+            fx.strokeStyle = "#fff";
+            fx.fillStyle = "#111";
+            fx.strokeText(text.trim(), S / 2, S - 24, S - 30);
+            fx.fillText(text.trim(), S / 2, S - 24, S - 30);
+        }
+        const c = cv.getContext("2d");
+        c.clearRect(0, 0, S, S);
+        c.drawImage(F, 0, 0);
+        if (!final && mode === "lasso" && path.length > 1) {
+            c.setLineDash([6, 5]);
+            c.lineWidth = 2.5;
+            c.strokeStyle = "#fff";
+            c.shadowColor = "#000";
+            c.shadowBlur = 3;
+            c.beginPath();
+            path.forEach((q, i) => (i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)));
+            if (!drawing) c.closePath();
+            c.stroke();
+            c.setLineDash([]);
+            c.shadowBlur = 0;
+        }
+    };
+    useEffect(() => { draw(false); }, [img, mode, zoom, off, path, tol, border, text, drawing]);
+    const pick = (e) => {
+        const f = e.target.files && e.target.files[0];
+        e.target.value = "";
+        if (!f) return;
+        setErr("");
+        compressImage(f, 700, 0.9).then((d) => { const im = new Image(); im.onload = () => { setImg(im); setZoom(1); setOff({ x: 0, y: 0 }); setPath([]); }; im.onerror = () => setErr("Photo illisible, essaie une autre image."); im.src = d; }).catch(() => setErr("Photo illisible, essaie une autre image."));
+    };
+    const pos = (e) => { const r = cvRef.current.getBoundingClientRect(); return { x: (e.clientX - r.left) * S / r.width, y: (e.clientY - r.top) * S / r.height }; };
+    const down = (e) => { if (!img) return; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) { } const q = pos(e); if (mode === "lasso") { setPath([q]); setDrawing(true); } else dragRef.current = { x: q.x, y: q.y, ox: off.x, oy: off.y }; };
+    const move = (e) => { if (!img) return; const q = pos(e); if (mode === "lasso") { if (drawing) setPath((pp) => { const l = pp[pp.length - 1]; return l && Math.abs(l.x - q.x) + Math.abs(l.y - q.y) < 4 ? pp : pp.concat([q]); }); } else if (dragRef.current) setOff({ x: dragRef.current.ox + q.x - dragRef.current.x, y: dragRef.current.oy + q.y - dragRef.current.y }); };
+    const up = () => { setDrawing(false); dragRef.current = null; };
+    const finish = () => { draw(true); const c = document.createElement("canvas"); c.width = c.height = 256; c.getContext("2d").drawImage(cvRef.current, 0, 0, 256, 256); onDone(stickerBlob(c)); };
+    const chip = (k, t) => React.createElement("button", { key: k, onClick: () => { setMode(k); setPath([]); setOff({ x: 0, y: 0 }); }, className: "px-3 py-1.5 rounded-full text-xs font-semibold", style: mode === k ? { background: "var(--accent)", color: "var(--on-accent)" } : { background: "var(--card)", border: "1px solid var(--line)" } }, t);
+    const hint = { round: "D\u00E9place la photo avec le doigt, zoome avec le curseur.", square: "D\u00E9place la photo avec le doigt, zoome avec le curseur.", lasso: "Dessine le contour de ce que tu gardes, au doigt.", bg: "Efface le fond uni autour. Augmente la tol\u00E9rance s'il en reste." }[mode];
+    return React.createElement("div", { className: "fixed inset-0 z-[96] flex flex-col stSafeTop", style: { background: "var(--bg)", color: "var(--fg)" } },
+        React.createElement("div", { className: "flex items-center justify-between p-4" }, React.createElement("div", { className: "font-semibold text-lg" }, "Cr\u00E9er un sticker"), React.createElement("button", { onClick: onClose, className: "w-10 h-10 rounded-full text-lg flex items-center justify-center", style: { background: "var(--card2)", border: "1px solid var(--line)" }, "aria-label": "Fermer" }, "\u2715")),
+        React.createElement("div", { className: "flex-1 overflow-y-auto px-4 pb-6" },
+            !img ? React.createElement("label", { className: "flex flex-col items-center justify-center rounded-3xl cursor-pointer text-center p-8", style: { border: "2px dashed var(--line2)", minHeight: 240 } }, React.createElement("div", { className: "text-4xl mb-2" }, "\uD83D\uDDBC\uFE0F"), React.createElement("div", { className: "font-semibold" }, "Choisir une photo"), React.createElement("div", { className: "text-xs mt-1", style: { color: "var(--muted)" } }, "Tu pourras la d\u00E9couper en rond, en carr\u00E9 ou autour d'un objet."), err && React.createElement("div", { className: "text-xs mt-2", style: { color: "#FF6B5D" } }, err), React.createElement("input", { type: "file", accept: "image/*", className: "hidden", onChange: pick }))
+                : React.createElement("div", null,
+                    React.createElement("div", { className: "flex gap-2 mb-3 flex-wrap" }, chip("round", "\u2B55 Rond"), chip("square", "\u2B1C Carr\u00E9"), chip("lasso", "\u2702\uFE0F Au doigt"), chip("bg", "\uD83E\uDE84 Fond uni")),
+                    React.createElement("div", { className: "mx-auto mb-2", style: { width: "min(100%, 320px)", aspectRatio: "1", borderRadius: 20, overflow: "hidden", backgroundColor: "#cfd3da", backgroundImage: "linear-gradient(45deg,#fff 25%,transparent 25%,transparent 75%,#fff 75%),linear-gradient(45deg,#fff 25%,transparent 25%,transparent 75%,#fff 75%)", backgroundSize: "20px 20px", backgroundPosition: "0 0,10px 10px" } }, React.createElement("canvas", { ref: cvRef, width: S, height: S, onPointerDown: down, onPointerMove: move, onPointerUp: up, onPointerCancel: up, style: { width: "100%", height: "100%", touchAction: "none", display: "block" } })),
+                    React.createElement("div", { className: "text-xs text-center mb-3", style: { color: "var(--muted)" } }, hint),
+                    React.createElement("div", { className: "flex items-center gap-3 mb-2" }, React.createElement("span", { className: "text-xs w-16" }, "Zoom"), React.createElement("input", { type: "range", min: 0.5, max: 3, step: 0.05, value: zoom, onChange: (e) => { setZoom(+e.target.value); setPath([]); }, className: "flex-1" })),
+                    mode === "bg" && React.createElement("div", { className: "flex items-center gap-3 mb-2" }, React.createElement("span", { className: "text-xs w-16" }, "Tol\u00E9rance"), React.createElement("input", { type: "range", min: 5, max: 90, step: 1, value: tol, onChange: (e) => setTol(+e.target.value), className: "flex-1" })),
+                    mode === "lasso" && path.length > 0 && React.createElement("button", { onClick: () => setPath([]), className: "text-xs underline mb-2", style: { color: "var(--muted)" } }, "Effacer le trac\u00E9"),
+                    React.createElement("div", { className: "flex items-center gap-3 mb-3" }, React.createElement("span", { className: "text-xs w-16" }, "Bordure"), React.createElement("button", { onClick: () => setBorder(!border), className: "px-3 py-1 rounded-full text-xs font-semibold", style: border ? { background: "var(--accent)", color: "var(--on-accent)" } : { background: "var(--card)", border: "1px solid var(--line)" } }, border ? "Blanche" : "Aucune")),
+                    React.createElement("input", { value: text, onChange: (e) => setText(e.target.value), maxLength: 18, placeholder: "Texte (facultatif)", className: "w-full rounded-xl px-3 py-2.5 text-sm outline-none mb-4", style: { background: "var(--card)", color: "var(--fg)", border: "1px solid var(--line)" } }),
+                    React.createElement("div", { className: "flex gap-2" },
+                        React.createElement("label", { className: "flex-1 text-center rounded-xl py-3 text-sm font-semibold cursor-pointer", style: { background: "var(--card2)", border: "1px solid var(--line)" } }, "Autre photo", React.createElement("input", { type: "file", accept: "image/*", className: "hidden", onChange: pick })),
+                        React.createElement("button", { onClick: finish, disabled: mode === "lasso" && path.length < 3, className: "flex-1 rounded-xl py-3 text-sm font-semibold", style: { background: "var(--accent)", color: "var(--on-accent)", opacity: mode === "lasso" && path.length < 3 ? 0.5 : 1 } }, "Cr\u00E9er le sticker")))));
+}
+function StickerPanel({ panel, setPanel, onEmoji, onSticker, onImgSticker, onGif }) {
+    const [cat, setCat] = useState(0);
+    const [mk, setMk] = useState(false);
+    const load = (k) => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch (e) { return []; } };
+    const [mine, setMine] = useState(() => load("st_mystk"));
+    const [recent, setRecent] = useState(() => load("st_emoji_recent"));
+    const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+    const pickE = (e) => { onEmoji(e); const r = [e].concat(recent.filter((x) => x !== e)).slice(0, 24); setRecent(r); keep("st_emoji_recent", r); };
+    const addMine = (d) => { let n = [d].concat(mine).slice(0, 30); while (!keep("st_mystk", n) && n.length > 1) n = n.slice(0, n.length - 1); setMine(n); };
+    const delMine = (i) => { const n = mine.filter((_, k) => k !== i); setMine(n); keep("st_mystk", n); };
+    const bg = { background: "var(--card)", border: "1px solid var(--line)" };
+    const cats = [["\uD83D\uDD52", "R\u00E9cents", recent]].concat(EMOJI_CATS);
+    const list = (cats[cat] && cats[cat][2]) || [];
+    return React.createElement("div", { className: "px-3 pb-2" },
+        mk && React.createElement(StickerMaker, { onClose: () => setMk(false), onDone: (d) => { addMine(d); setMk(false); } }),
+        React.createElement("div", { className: "flex gap-1.5 mb-2" }, [["emoji", "Emoji"], ["sticker", "Stickers"], ["gif", "GIF"]].map((t) => React.createElement("button", { key: t[0], onClick: () => setPanel(t[0]), className: "px-3 py-1 rounded-full text-xs", style: { background: panel === t[0] ? "var(--accent)" : "var(--card)", color: panel === t[0] ? "var(--on-accent)" : "var(--muted)", border: "1px solid var(--line)" } }, t[1]))),
+        panel === "gif" ? React.createElement(GifPanel, { onPick: onGif })
+            : panel === "emoji" ? React.createElement("div", { className: "rounded-2xl", style: bg },
+                React.createElement("div", { className: "flex gap-0.5 overflow-x-auto px-2 pt-2 stScroll" }, cats.map((c, i) => React.createElement("button", { key: i, onClick: () => setCat(i), title: c[1], className: "shrink-0 text-lg w-9 h-9 rounded-xl", style: { background: cat === i ? "var(--card2)" : "transparent", outline: cat === i ? "1px solid var(--line2)" : "none" } }, c[0]))),
+                React.createElement("div", { className: "text-[10px] uppercase tracking-widest px-3 pt-2", style: { color: "var(--muted)" } }, cats[cat][1]),
+                React.createElement("div", { className: "grid grid-cols-8 gap-0.5 p-2 overflow-y-auto", style: { maxHeight: 170 } }, list.length ? list.map((e, i) => React.createElement("button", { key: i, onClick: () => pickE(e), className: "text-[22px] leading-none py-1.5 rounded-lg" }, e)) : React.createElement("div", { className: "col-span-8 text-xs text-center py-4", style: { color: "var(--muted)" } }, "Tes emojis r\u00E9cents appara\u00EEtront ici.")))
+                : React.createElement("div", { className: "rounded-2xl p-3 overflow-y-auto", style: Object.assign({ maxHeight: 250 }, bg) },
+                    React.createElement("div", { className: "text-[10px] uppercase tracking-widest mb-2", style: { color: "var(--muted)" } }, "Mes stickers"),
+                    React.createElement("div", { className: "grid grid-cols-4 gap-2 mb-4" },
+                        React.createElement("button", { onClick: () => setMk(true), className: "flex flex-col items-center justify-center rounded-2xl text-center", style: { aspectRatio: "1", border: "2px dashed var(--line2)", color: "var(--muted)" } }, React.createElement("span", { className: "text-2xl leading-none" }, "+"), React.createElement("span", { className: "text-[10px] mt-1" }, "\u00C0 partir d'une photo")),
+                        mine.map((d, i) => React.createElement("div", { key: i, className: "relative", style: { aspectRatio: "1" } },
+                            React.createElement("button", { onClick: () => onImgSticker(d), className: "w-full h-full" }, React.createElement("img", { src: d, alt: "sticker", style: { width: "100%", height: "100%", objectFit: "contain" } })),
+                            React.createElement("button", { onClick: () => delMine(i), "aria-label": "Supprimer", className: "absolute -top-1 -right-1 w-5 h-5 rounded-full text-[10px]", style: { background: "var(--card2)", border: "1px solid var(--line2)" } }, "\u2715")))),
+                    React.createElement("div", { className: "text-[10px] uppercase tracking-widest mb-2", style: { color: "var(--muted)" } }, "Anim\u00E9s"),
+                    React.createElement("div", { className: "grid grid-cols-4 gap-1" }, STICKERS.map((st) => React.createElement("button", { key: st.id, onClick: () => onSticker(st.id), className: "flex flex-col items-center gap-1 py-2 rounded-xl" }, React.createElement("span", { style: { fontSize: 28, lineHeight: 1, display: "inline-block", animation: st.anim } }, st.emoji), React.createElement("span", { className: "text-[10px] text-center", style: { color: "var(--muted)" } }, st.label))))));
 }
 function GifPanel({ onPick }) {
     const [q, setQ] = useState("");
@@ -6306,7 +6954,7 @@ function Chat({ me, other, onBack, prefs, onPrefs, onCall }) {
                 return (React.createElement(React.Fragment, { key: m.id },
                     sep,
                     React.createElement("div", { className: "flex flex-col " + (mine ? "items-end" : "items-start"), onClick: () => selMode && togglePick(m.id), style: { marginTop: gTop ? 2 : 8, outline: picked[m.id] ? "2px solid var(--accent)" : "none", outlineOffset: 2, borderRadius: 12 } },
-                        React.createElement("span", { style: { fontSize: 60, lineHeight: 1, display: "inline-block", animation: def ? def.anim.replace("infinite", "3") : "none" } }, def ? def.emoji : "❓"),
+                        String(m.content).indexOf("data:") === 0 ? React.createElement("img", { src: m.content, alt: "sticker", style: { width: 140, height: 140, objectFit: "contain" } }) : React.createElement("span", { style: { fontSize: 60, lineHeight: 1, display: "inline-block", animation: def ? def.anim.replace("infinite", "3") : "none" } }, def ? def.emoji : "❓"),
                         React.createElement("div", { className: "text-[10px] mt-0.5 opacity-60" }, fmtTime(m.ts)))));
             }
             const R = 18;
@@ -6385,11 +7033,7 @@ function Chat({ me, other, onBack, prefs, onPrefs, onCall }) {
                 replyTo.preview),
             React.createElement("button", { onClick: () => setReplyTo(null) },
                 React.createElement(X, { size: 14 })))),
-        panel && (React.createElement("div", { className: "px-3 pb-2" },
-            React.createElement("div", { className: "flex gap-1.5 mb-2" }, [["emoji", "Emoji"], ["sticker", "Stickers"], ["gif", "GIF"]].map((t) => (React.createElement("button", { key: t[0], onClick: () => setPanel(t[0]), className: "px-3 py-1 rounded-full text-xs", style: { background: panel === t[0] ? "var(--accent)" : "var(--card)", color: panel === t[0] ? "var(--on-accent)" : "var(--muted)", border: "1px solid var(--line)" } }, t[1])))),
-            panel === "gif" ? React.createElement(GifPanel, { onPick: (u) => { setPanel(null); pushMessage({ id: newId(), from: me.id, type: "image", content: u, ts: Date.now() }); } }) : panel === "emoji" ? (React.createElement("div", { className: "grid grid-cols-8 gap-1 rounded-2xl p-2 max-h-36 overflow-y-auto", style: { background: "var(--card)", border: "1px solid var(--line)" } }, EMOJIS.map((e, i) => (React.createElement("button", { key: i, onClick: () => setText((t) => t + e), className: "text-xl leading-none py-1.5 rounded-lg" }, e))))) : (React.createElement("div", { className: "grid grid-cols-4 gap-1 rounded-2xl p-3 max-h-52 overflow-y-auto", style: { background: "var(--card)", border: "1px solid var(--line)" } }, STICKERS.map((s) => (React.createElement("button", { key: s.id, onClick: () => sendSticker(s.id), className: "flex flex-col items-center gap-1 py-1" },
-                React.createElement("span", { style: { fontSize: 28, lineHeight: 1, display: "inline-block", animation: s.anim } }, s.emoji),
-                React.createElement("span", { className: "text-[10px] text-center", style: { color: "var(--muted)" } }, s.label)))))))),
+        panel && React.createElement(StickerPanel, { panel: panel, setPanel: setPanel, onEmoji: (e) => setText((t) => t + e), onSticker: sendSticker, onImgSticker: (u) => { setPanel(null); pushMessage({ id: newId(), from: me.id, type: "sticker", content: u, ts: Date.now() }); }, onGif: (u) => { setPanel(null); pushMessage({ id: newId(), from: me.id, type: "image", content: u, ts: Date.now() }); } }),
         !other.isGroup && !text && !pendingImg && !recording && (() => {
             const lm = vis[vis.length - 1];
             return lm && lm.from !== me.id && lm.type === "text" && !lm.deleted ? (React.createElement("div", { className: "px-3 pb-2 flex gap-1.5 overflow-x-auto" }, ["👍", "Ok merci !", "Haha 😂", "Je t'appelle", "Plus tard ?"].map((q) => React.createElement("button", { key: q, onClick: () => pushMessage({ id: newId(), from: me.id, type: "text", content: q, ts: Date.now() }), className: "shrink-0 rounded-full px-3.5 py-1.5 text-xs", style: { background: "var(--card2)", border: "1px solid var(--line)" } }, q)))) : null;
@@ -6438,7 +7082,7 @@ function Chat({ me, other, onBack, prefs, onPrefs, onCall }) {
         sheet === "sched" && React.createElement(ScheduleSheet, { text: text, other: other, count: readSched(me.id).filter((x) => x.to.id === other.id).length, onClose: () => setSheet(null), onSave: (at) => { writeSched(me.id, readSched(me.id).concat([{ sid: newId(), at: at, text: text.trim(), to: { id: other.id, pseudo: other.pseudo, isGroup: !!other.isGroup, members: gmembers } }])); setText(""); setSheet(null); flashNotice("Message programmé pour le " + new Date(at).toLocaleString("fr-FR") + " ✓"); } }),
         sheet === "poll" && React.createElement(PollSheet, { onClose: () => setSheet(null), onSend: (q, o) => __awaiter(this, void 0, void 0, function* () { setSheet(null); yield pushMessage({ id: newId(), from: me.id, type: "poll", content: { q: q, opts: o }, votes: {}, ts: Date.now() }); }) }),
         sheet === "media" && React.createElement(MediaSheet, { messages: messages, onOpen: (c) => setViewer(c), onClose: () => setSheet(null) }),
-        sheet === "avsticker" && React.createElement(AvatarStickerSheet, { me: me, onClose: () => setSheet(null), onSend: (url) => pushMessage({ id: newId(), from: me.id, type: "image", content: url, ts: Date.now() }) }),
+        sheet === "avsticker" && React.createElement(AvatarStickerSheet, { me: me, onClose: () => setSheet(null), onSend: (url) => pushMessage({ id: newId(), from: me.id, type: /^data:image\/(png|webp)/.test(url) ? "sticker" : "image", content: url, ts: Date.now() }) }),
         aiKind && React.createElement(AiSheet, { kind: aiKind, messages: messages, me: me, other: other, target: aiTarget, onUse: (t) => setText(t), onClose: () => { setAiKind(null); setAiTarget(null); } }),
         gcall && React.createElement(GroupCall, { me: me, group: other, members: gmembers, names: Object.assign({}, names, { [me.id]: me.pseudo }), kind: gcall, onClose: () => setGcall(null) }),
         gInfo && React.createElement(GroupInfo, { me: me, gid: other.id, onClose: () => setGInfo(false), onLeft: onBack, onChanged: (g) => setGMembers(g.members) }),
@@ -6716,6 +7360,7 @@ function Settings({ me, prefs, onPrefs, onProfileUpdate, onBack, onLogout, onAdm
     const btnStyle = { background: "var(--accent)", color: "var(--on-accent)" };
     const [delOpen, setDelOpen] = useState(false);
     const [avBuild, setAvBuild] = useState(false);
+    const [av3, setAv3] = useState(false);
     const [codeSheet, setCodeSheet] = useState(false);
     const [delPw, setDelPw] = useState("");
     const inst = useInstall();
@@ -6930,13 +7575,15 @@ function Settings({ me, prefs, onPrefs, onProfileUpdate, onBack, onLogout, onAdm
             ". Si l'option n'appara\u00EEt pas, ouvre le site dans Chrome ou Edge."))),
         tab === "profil" && React.createElement(FirstNameCard, { me: me, onProfileUpdate: onProfileUpdate, flash: flash }),
         tab === "profil" && React.createElement(StatusCard, { me: me, prefs: prefs, onPrefs: onPrefs }),
+        av3 && React.createElement(Avatar3DBuilder, { me: me, onClose: () => setAv3(false), onSave: (av) => { saveAvatar(av); setAv3(false); } }),
         avBuild && React.createElement(AvatarBuilder, { me: me, onClose: () => setAvBuild(false), onSave: (av) => { saveAvatar(av); setAvBuild(false); } }),
         tab === "profil" && React.createElement(Card, { title: "Avatar" },
             React.createElement("div", { className: "flex items-center gap-4 mb-4" },
                 React.createElement(Avatar, { code: me.id, pseudo: me.pseudo, size: 72 }),
                 React.createElement("div", { className: "flex flex-col gap-2" },
                     React.createElement("input", { ref: avFile, type: "file", accept: "image/*", className: "hidden", onChange: pickPhoto }),
-                    React.createElement("button", { onClick: () => setAvBuild(true), className: "rounded-xl px-3 py-2 text-xs font-semibold", style: { background: "var(--accent)", color: "var(--on-accent)" } }, "\uD83C\uDFA8 Cr\u00E9er mon avatar"),
+                    React.createElement("button", { onClick: () => setAv3(true), className: "rounded-xl px-3 py-2 text-xs font-semibold", style: { background: "var(--accent)", color: "var(--on-accent)" } }, "\uD83E\uDDD1\u200D\uD83C\uDFA4 Cr\u00E9er mon avatar 3D"),
+                    React.createElement("button", { onClick: () => setAvBuild(true), className: "rounded-xl px-3 py-2 text-xs font-semibold", style: { background: "var(--card2)", border: "1px solid var(--line)" } }, "\uD83C\uDFA8 Avatar dessin\u00E9"),
                     React.createElement("button", { onClick: () => avFile.current && avFile.current.click(), className: "rounded-xl px-3 py-2 text-xs font-semibold", style: { background: "var(--card2)", border: "1px solid var(--line)" } }, "\uD83D\uDCF7 Utiliser une photo"),
                     React.createElement("button", { onClick: () => saveAvatar(null), className: "rounded-xl px-3 py-2 text-xs font-semibold", style: { background: "var(--card2)", border: "1px solid var(--line)" } }, "\u21BA Avatar par d\u00E9faut"))),
             React.createElement("div", { className: "grid grid-cols-8 gap-1 mb-3" }, AV_EMOJIS.map((em) => (React.createElement("button", { key: em, onClick: () => saveAvatar({ emoji: em, bg: curAv.bg || colorFor(me.id) }), className: "text-xl leading-none py-1.5 rounded-lg", style: { background: curAv.emoji === em ? "var(--card2)" : "transparent" } }, em)))),
@@ -8303,7 +8950,7 @@ function App() {
     const [screen, setScreen] = useState("loading");
     const [me, setMe] = useState(null);
     const [openWith, setOpenWith] = useState(null);
-    const [prefs, setPrefs] = useState({ theme: "dark", accent: "#2DD4BF", pinned: [], muted: [], blocked: [] });
+    const [prefs, setPrefs] = useState({ theme: "auto", accent: "#0A84FF", pinned: [], muted: [], blocked: [] });
     const prefSyncT = useRef(null);
     const updatePrefs = (np) => { np = Object.assign({}, np, { _t: Date.now() }); setPrefs(np); if (me) {
         safeSet("prefs:" + me.id, JSON.stringify(np), false);
@@ -8340,7 +8987,7 @@ function App() {
             return;
         (() => __awaiter(this, void 0, void 0, function* () {
             const rp = yield safeGet("prefs:" + me.id, false);
-            const dflt = { theme: "dark", accent: "#2DD4BF", pinned: [], muted: [], blocked: [] };
+            const dflt = { theme: "auto", accent: "#0A84FF", pinned: [], muted: [], blocked: [] };
             let loc = null; try { loc = rp ? JSON.parse(rp) : null; } catch (e) { loc = null; }
             if (loc) setPrefs(Object.assign({}, dflt, loc));
             const sync = () => __awaiter(this, void 0, void 0, function* () {
@@ -8553,7 +9200,7 @@ function App() {
         else
             delete AVATARS[me.id];
     }
-    return (React.createElement("div", { className: "w-full mx-auto stRoot", style: Object.assign({ maxWidth: wide && me ? 1280 : 480, fontFamily: "'Inter', system-ui, sans-serif" }, themeVars(prefs), wide && me ? { display: "grid", gridTemplateColumns: "minmax(320px, 400px) 1fr", gridTemplateRows: "100%", boxShadow: "0 0 0 1px var(--line), 0 40px 90px -40px rgba(0,0,0,0.7)", background: "var(--bg)", color: "var(--fg)" } : {}, { "--fs": (prefs.fontSize || 15) + "px" }) },
+    return (React.createElement("div", { className: "w-full mx-auto stRoot" + (screen === "home" ? " stScrHome" : "") + (!me ? " stAuthRoot" : ""), style: Object.assign({ maxWidth: !me ? "none" : (wide ? 1280 : 480), fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif" }, themeVars(prefs), wide && me ? { display: "grid", gridTemplateColumns: "minmax(320px, 400px) 1fr", gridTemplateRows: "100%", boxShadow: "0 0 0 1px var(--line), 0 40px 90px -40px rgba(0,0,0,0.7)", background: "var(--bg)", color: "var(--fg)" } : {}, { "--fs": (prefs.fontSize || 15) + "px" }) },
         React.createElement("style", null, `
         input:focus { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent); border-color: var(--accent) !important; }
         * { -webkit-tap-highlight-color: transparent; }
@@ -8572,6 +9219,10 @@ function App() {
         .stMenu { animation: stMenuIn .2s cubic-bezier(.2,.9,.3,1.2); transform-origin: top right; }
         @keyframes stMenuIn { from { opacity: 0; transform: scale(.86) translateY(-8px); } to { opacity: 1; transform: none; } }
         .stPane { min-height: 0; height: 100%; overflow: hidden; position: relative; }
+        /* v6.1 : sur ordinateur, Jeux / Flux / Découvrir / Profil / Stories n'affichent plus un grand panneau vide : la colonne se centre */
+        html[data-sttab]:not([data-sttab="msgs"]) .stRoot.stScrHome { grid-template-columns: minmax(320px, 1fr) !important; }
+        html[data-sttab]:not([data-sttab="msgs"]) .stRoot.stScrHome .stEmptyPane { display: none; }
+        html[data-sttab]:not([data-sttab="msgs"]) .stRoot.stScrHome .stHomePane { width: 100%; max-width: 640px; justify-self: center; border-right: none !important; }
         @media (min-width: 820px) { .stSheetWrap { align-items: center !important; } .stSheetBox { border-radius: 28px !important; } }
         @media (min-width: 820px) and (min-aspect-ratio: 6/5) { .stMsg { max-width: 62% !important; } }
         ::selection { background: color-mix(in srgb, var(--accent) 40%, transparent); }
@@ -8618,7 +9269,7 @@ function App() {
         /* v5.4.3.2 : ordinateur 16/9, iPhone, albums */
         @media (min-width: 820px) { .stProfile { padding: 14px 20px !important; } .stProfile > div { max-width: 720px; margin: 0 auto; padding: 16px !important; } .stProfile input, .stProfile textarea { padding-top: 8px !important; padding-bottom: 8px !important; } .stSheetBox { max-height: 90vh; max-height: 90dvh; } }
         @media (min-width: 820px) and (max-height: 820px) { .stProfile > div > div:first-child { padding-bottom: 10px !important; } .stProfile textarea { height: 64px; } }
-        .stIOS .stNav { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px) !important; }
+        .stIOS .stNav { padding-bottom: env(safe-area-inset-bottom, 0px) !important; }
         .stIOS input, .stIOS textarea, .stIOS select { font-size: 16px !important; }
         .stIOS .stSheetBox { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); }
         /* ===== v6 : jeux + finitions ===== */
@@ -8626,7 +9277,10 @@ function App() {
         .bbx * { box-sizing: border-box; }
         .bbx-board { display: grid; grid-template-columns: repeat(8, 1fr); width: min(92vw, 46vh, 440px); aspect-ratio: 1; background: var(--card); border: 1px solid var(--line2); border-radius: 18px; padding: 4px; }
         .bbx .cell, .stGameArt .cell { display: block; background: var(--card2); border: 2px solid var(--card); background-clip: padding-box; border-radius: 8px; }
-        .bbx .cell.on, .stGameArt .cell.on { background: var(--c); box-shadow: inset 0 -4px 0 rgba(0,0,0,.2), inset 0 3px 0 rgba(255,255,255,.3); }
+        .bbx .cell { position: relative; border-radius: 11px; }
+        .bbx .cell.on { background: var(--c); box-shadow: none; }
+        .bbx .cell.on::after { content: ""; position: absolute; inset: 30%; border-radius: 50%; background: rgba(255,255,255,.38); }
+        .bbx .cell.gh::after { content: ""; position: absolute; inset: 30%; border-radius: 50%; background: rgba(255,255,255,.3); }
         .bbx .cell.gh { background: var(--c); opacity: .45; }
         .bbx .cell.pop { animation: bbxPop .26s ease-in forwards; }
         @keyframes bbxPop { 50% { transform: scale(1.15); filter: brightness(1.7); } 100% { transform: scale(0); opacity: 0; } }
@@ -8649,6 +9303,7 @@ function App() {
         .stGameCard:active { transform: scale(.985); }
         .stGameArt { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 6px; max-width: 220px; margin: 0 auto; }
         .stGameArt .cell { aspect-ratio: 1; }
+        .stGameArt2 { aspect-ratio: 1.25; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 46px; }
         .stGameGo { background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 14px; padding: 9px 20px; border-radius: 999px; flex-shrink: 0; }
         html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
         button, [role="button"] { touch-action: manipulation; }
@@ -8666,6 +9321,10 @@ function App() {
         .stProfile > .stStudio { order: 2; margin-top: 12px; margin-bottom: 0; }
         .stProfile > div { width: 100%; }
         @media (prefers-reduced-motion: reduce) { .bbx .cell.pop { animation: none; } }
+        .stModalBack { position: fixed; inset: 0; z-index: 86; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
+        .stModal { width: 100%; height: 92vh; height: 92dvh; background: var(--bg); color: var(--fg); display: flex; flex-direction: column; border-radius: 24px 24px 0 0; border: 1px solid var(--line2); border-bottom: 0; overflow: hidden; padding-bottom: env(safe-area-inset-bottom, 0px); }
+        @media (min-width: 820px) { .stModalBack { align-items: center; } .stModal { width: min(640px, 92vw); height: min(78vh, 720px); border-radius: 24px; border: 1px solid var(--line2); box-shadow: 0 30px 80px -20px rgba(0,0,0,.7); } }
+        .stSafeTop { padding-top: env(safe-area-inset-top, 0px); }
         .stFavMode .stRow { display: none !important; }
         .stFavCard { transition: transform .12s ease; } .stFavCard:active { transform: scale(.96); }
         .stAlbum { display: grid; gap: 3px; border-radius: 14px; overflow: hidden; width: 230px; max-width: 100%; }
@@ -8722,13 +9381,13 @@ function App() {
                 setMe(session);
                 setScreen("home");
             } })),
-        me && (screen === "home" || (wide && ["chat", "settings", "admin", "ai"].indexOf(screen) !== -1)) && (React.createElement("div", { className: "stPane", style: { borderRight: wide ? "1px solid var(--line)" : "none", background: "var(--bg)" } },
+        me && (screen === "home" || (wide && ["chat", "settings", "admin", "ai"].indexOf(screen) !== -1)) && (React.createElement("div", { className: "stPane stHomePane", style: { borderRight: wide ? "1px solid var(--line)" : "none", background: "var(--bg)" } },
             React.createElement(Home, { me: me, onOpenChat: (contact) => {
                     setOpenWith(contact);
                     setScreen("chat");
                 }, onLogout: handleLogout, onSettings: () => setScreen("settings"), prefs: prefs, onPrefs: updatePrefs, onProfileUpdate: setMe }),
             React.createElement("button", { onClick: () => setScreen("ai"), className: "absolute z-20 flex items-center justify-center", style: { right: 16, bottom: 84, width: 54, height: 54, borderRadius: 27, fontSize: 24, background: "linear-gradient(135deg, var(--accent), #8B5CF6)", boxShadow: "0 12px 28px -8px rgba(139,92,246,0.75)" }, title: "Assistant IA" }, "\u2728"))),
-        me && wide && screen === "home" && (React.createElement("div", { className: "stPane flex flex-col items-center justify-center text-center px-6", style: { background: "radial-gradient(70% 50% at 50% 30%, " + cm("var(--accent)", 12, "transparent") + ", transparent), var(--bg)", color: "var(--muted)" } },
+        me && wide && screen === "home" && (React.createElement("div", { className: "stPane stEmptyPane flex flex-col items-center justify-center text-center px-6", style: { background: "radial-gradient(70% 50% at 50% 30%, " + cm("var(--accent)", 12, "transparent") + ", transparent), var(--bg)", color: "var(--muted)" } },
             React.createElement("div", { style: { fontSize: 60 } }, "\uD83D\uDCAC"),
             React.createElement("div", { className: "font-semibold mt-3 text-lg", style: { color: "var(--fg)" } }, "Sans-Trace"),
             React.createElement("div", { className: "text-sm mt-1" }, "Choisis une discussion pour commencer"))),
@@ -8810,7 +9469,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(
   }, true);
   document.addEventListener("focusin", function (e) { var el = e.target; if (el && el.tagName === "INPUT" && el.type !== "password" && /code|K7XQ2P/i.test(el.placeholder || "") && !/pin|promo|secours/i.test(el.placeholder)) { el.setAttribute("autocapitalize", "characters"); el.setAttribute("autocorrect", "off"); el.style.textTransform = "uppercase"; } });
   try { if (sessionStorage.getItem("st_resume") === "compose") setTimeout(function () { var d = document.createElement("div"); d.textContent = "L'appli a été rechargée par ton téléphone pendant le choix du fichier. Choisis à nouveau ta photo ou vidéo (ferme les autres applis si ça recommence)."; d.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:400;padding:12px 14px;border-radius:14px;background:#222;color:#fff;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.4)"; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 7000); }, 1500); } catch (e) { }
-  var vl = document.createElement("div"); vl.id = "stVer"; vl.setAttribute("aria-hidden", "true"); vl.textContent = "v6 \u00B7 La meilleure version"; vl.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);top:calc(2px + env(safe-area-inset-top,0px));white-space:nowrap;font-size:8px;opacity:.4;pointer-events:none;z-index:9999;color:var(--fg,#fff)"; document.body.appendChild(vl);
+  var vl = document.createElement("div"); vl.id = "stVer"; vl.setAttribute("aria-hidden", "true"); vl.textContent = "v6.4 \u00B7 La meilleure version"; vl.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);top:calc(2px + env(safe-area-inset-top,0px));white-space:nowrap;font-size:8px;opacity:.4;pointer-events:none;z-index:9999;color:var(--fg,#fff)"; document.body.appendChild(vl);
   setInterval(function () { if (!localStorage.getItem("st_tour") && localStorage.getItem("pv:profile") && !document.getElementById("stTour")) tour(); }, 1500);
 })();
 </script>
@@ -8843,6 +9502,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(
   t("modération : détecte une menace, ignore un message normal", function () { eq(modScan("je vais te tuer").lvl, 3); eq(modScan("salut, ça va ?"), null); eq(modScan("espèce de connard").lvl, 1); });
   t("position globale : réglages mémorisés", function () { writeGlobalLoc("__t", { on: true, every: 5 }); eq(readGlobalLoc("__t").every, 5); localStorage.removeItem("st_locall:__t"); });
   t("jeux : onglet et moteur Block Blast", function () { var d = document.createElement("div"); var e = bbEngine(d, { onScore: function () { }, onGameOver: function () { } }); eq(d.querySelectorAll(".bbx-board .cell").length, 64); e.destroy(); });
+  t("fusion : deux tuiles identiques fusionnent", function () { var r = fuMove([[2, 2, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], 0); eq(r.g[0][0], 4); eq(r.sc, 4); });
+  t("morpion : détecte une ligne gagnante", function () { eq(ttWin(["X", "X", "X", null, null, null, null, null, null]), "X"); eq(ttWin(Array(9).fill(null)), null); });
+  t("avatar 3D : configuration aléatoire complète", function () { var c = av3Random(); eq(Object.keys(AV3_DEF).every(function (k) { return k in c; }), true); });
+  t("stickers : plus de 600 emojis", function () { eq(EMOJI_CATS.reduce(function (n, c) { return n + c[2].length; }, 0) > 600, true); });
   t("albums : photos envoyées ensemble regroupées", function () { var l = [{ id: "1", from: "a", type: "image", content: "x", ts: 100 }, { id: "2", from: "a", type: "image", content: "y", ts: 101 }, { id: "3", from: "a", type: "image", content: "z", ts: 5000 }]; var r = groupAlbums(l); eq(r.length, 2); eq(r[0].__album, ["x", "y"]); });
   t("version affichée dans l'appli", function () { eq(document.body.innerText.indexOf("v6") !== -1 || !!document.getElementById("stVer"), true); });
   async function run(box) {
@@ -8859,7 +9522,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(
     if (document.getElementById("stTests")) return;
     var ov = document.createElement("div"); ov.id = "stTests";
     ov.style.cssText = "position:fixed;inset:0;z-index:300;background:#0c0c12;color:#fff;overflow:auto;padding:20px;font-family:system-ui,sans-serif";
-    ov.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="font-size:18px">🧪 Tests automatiques · v6</b><button id="stTx" style="font-size:20px;color:#fff">✕</button></div><div id="stTs2" style="font-size:14px;margin-bottom:10px;opacity:.85">Exécution…</div><div id="stTl"></div>';
+    ov.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="font-size:18px">🧪 Tests automatiques · v6.4</b><button id="stTx" style="font-size:20px;color:#fff">✕</button></div><div id="stTs2" style="font-size:14px;margin-bottom:10px;opacity:.85">Exécution…</div><div id="stTl"></div>';
     document.body.appendChild(ov);
     ov.querySelector("#stTx").onclick = function () { ov.remove(); if (location.hash === "#tests") history.replaceState(null, "", location.pathname + location.search); };
     run(ov.querySelector("#stTl")).then(function (r) { ov.querySelector("#stTs2").textContent = r.ko ? "❌ " + r.ko + " échec(s) sur " + (r.ok + r.ko) : "✅ Tous les tests réussis (" + r.ok + ")"; });
