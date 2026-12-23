@@ -1,7 +1,7 @@
 {
   "id": "./index.html",
-  "name": "Sans-Trace",
-  "short_name": "SansTrace",
+  "name": "sans-trace",
+  "short_name": "sans-trace",
   "description": "Messagerie pseudonyme, sans numéro ni e-mail",
   "start_url": "./index.html",
   "scope": "./",
