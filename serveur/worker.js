@@ -12,7 +12,9 @@ const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(
 const enc = new TextEncoder();
 
 async function vapidHeader(env, endpoint) {
-  const brut = String(env.VAPID_PRIVATE_JWK);
+  let brut = String(env.VAPID_PRIVATE_JWK).trim();
+  if (!brut.startsWith("{")) brut = "{" + brut;
+  if (!brut.endsWith("}")) brut = brut + "}";
   const jwk = JSON.parse(brut.slice(brut.indexOf("{"), brut.lastIndexOf("}") + 1));
   const key = await crypto.subtle.importKey("jwk", jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
   const aud = new URL(endpoint).origin;
