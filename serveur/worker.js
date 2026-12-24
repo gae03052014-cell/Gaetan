@@ -61,6 +61,7 @@ const worker = {
     try { body = JSON.parse(await req.text()); } catch (e) { return new Response("bad request", { status: 400, headers: cors }); }
     const to = (Array.isArray(body.to) ? body.to : []).filter((x) => typeof x === "string").slice(0, 30);
     let sent = 0;
+    const debug = [];
     for (const id of to) {
       let list = [];
       try {
@@ -68,21 +69,27 @@ const worker = {
         let v = await r.json();
         if (typeof v === "string") v = JSON.parse(v);
         list = Array.isArray(v) ? v : [];
-      } catch (e) { continue; }
+      } catch (e) { debug.push({ id, erreur: "lecture Firebase : " + String((e && e.message) || e) }); continue; }
       const keep = [];
       for (const sub of list) {
         try {
-          const res = await fetch(sub.endpoint, { method: "POST", headers: { Authorization: await vapidHeader(env, sub.endpoint), TTL: "86400", Urgency: "high", "Content-Length": "0" } });
+          const res = await fetch(sub.endpoint, { method: "POST", headers: { Authorization: await vapidHeader(env, sub.endpoint), TTL: "86400", Urgency: "high" } });
+          const txt = await res.text();
+          console.log("push", new URL(sub.endpoint).host, res.status, txt);
+          debug.push({ hote: new URL(sub.endpoint).host, statut: res.status, reponse: txt.slice(0, 200) });
           if (res.status === 404 || res.status === 410) continue; // abonnement mort : on l'oublie
           if (res.ok) sent++;
-        } catch (e) { /* on garde l'abonnement */ }
+        } catch (e) {
+          console.log("push erreur", e && e.message);
+          debug.push({ erreur: String((e && e.message) || e) });
+        }
         keep.push(sub);
       }
       if (keep.length !== list.length) {
         await fetch(fbUrl(env, "push:" + id), { method: "PUT", body: JSON.stringify(JSON.stringify(keep)) }).catch(() => {});
       }
     }
-    return new Response(JSON.stringify({ sent }), { headers: Object.assign({ "Content-Type": "application/json" }, cors) });
+    return new Response(JSON.stringify({ sent, debug }), { headers: Object.assign({ "Content-Type": "application/json" }, cors) });
   },
 };
 
